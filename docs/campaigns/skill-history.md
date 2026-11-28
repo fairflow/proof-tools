@@ -165,3 +165,4 @@ still name a campaign for that reason.
 | `explore.md` §11, the tutorial page | "GLS has one"; "added 2026-11-26"; "DILL: 112 links at a commit no longer on the branch"; a finding about the library of 2026-11-26 on a status REFUTED |
 | `explore.md` §13, S2 for nested judgments | "forty [lines], in the instance above" (K) |
 | `pitfalls.md` 11, an estimate written as a fact | one campaign typed three such values after the entry was written (MALL); "DILL: five times ahead of the clock in one campaign" |
+| `adopt.md` §1, the look at CSlib and the reviewer's repositories in every campaign | the reviewer's word of 2026-11-28, in the πDILL campaign (its method note 5): the survey had searched the papers for a formalisation and had not looked in CSlib; "By default we should check that useful and growing Lean resource before every campaign"; and "Do NOT build CSlib" |

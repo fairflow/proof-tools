@@ -99,6 +99,26 @@ any prover; a related calculus already in the project. Bound the search,
 and say where you looked. "Not found" is the claim to make, not "none
 exists".
 
+Two places are looked at in every campaign, before the plan is fixed:
+CSlib (`leanprover/cslib`), and the reviewer's own Lean repositories.
+Each is read as source and never built: a shallow clone in a folder
+outside the repository (SKILL.md, "Downloading"), or the reviewer's
+checkout, read where it is. CSlib requires Mathlib and has a toolchain
+of its own, and a build of it is a build of Mathlib. The plan records
+the commit read, what was searched for, and a table: what the library
+has, where, and its bearing on this calculus; with "not found" for what
+was searched for and is not there. Of a repository that is not public,
+the campaign's files say that it was looked at and what the campaign
+takes from it, and no more, unless the reviewer says otherwise.
+
+To import theory from such a library is an option, and it is a decision
+that costs the campaign to reverse: enter it in `decisions.md`, weighed
+against the axiom policy (Mathlib's finite sets bring `Classical.choice`),
+the toolchain the library pins, how fast it changes, and whether its
+notion is the same notion as the source's. Under `calculi/` the default
+stays core Lean only: a library's work is then cited as related, and
+read for its encoding.
+
 **Does the paper prove a theorem twice by different routes?** Cost both;
 the shorter one is equally published.
 

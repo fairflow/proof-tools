@@ -342,7 +342,7 @@ Lean of the calculus. Each gives a later stage its goals.
 | Q2 | **What is proved about it?** Every entry of the standing list, and the other published results: soundness, completeness, admissible rules, decidability, complexity. | Prove |
 | Q3 | **What should run, and why?** Proof search, countermodels, or both; a decision procedure, or search with a budget; who will rely on the answers. Is there a published way to get a countermodel from a failed search? | Run |
 | Q4 | **How do people use it?** By hand, in teaching, inside another proof; the worked examples; the order rules are applied in. | Explore |
-| Q5 | **Which calculi is it related to?** Translations in either direction; and whether it has been formalised already, in any prover. | Adopt and Prove (what to transcribe, what can be reused) |
+| Q5 | **Which calculi is it related to?** Translations in either direction; and whether it has been formalised already, in any prover; CSlib and the reviewer's own Lean repositories are looked at every time, as source. | Adopt and Prove (what to transcribe, what can be reused) |
 
 ## What a campaign proves
 

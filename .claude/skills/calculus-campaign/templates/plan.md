@@ -95,6 +95,15 @@ and of truth, with its place>. The term calculus, if a goal needs one:
 * Calculi already in this project.
 * **Existing formalisations**, in any prover: what was found, and where
   you searched.
+* **CSlib** (`leanprover/cslib`) and the reviewer's own Lean
+  repositories, every time, read as source and not built: the commit
+  read, what was searched for, and
+
+  | what it has | where | bearing on this calculus |
+  |---|---|---|
+
+  Not found: <…>. Imported or not, and why (the axiom policy, the
+  toolchain): <…>.
 
 ## Choices of encoding
 
