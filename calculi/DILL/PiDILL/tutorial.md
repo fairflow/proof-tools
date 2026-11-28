@@ -236,13 +236,13 @@ here.
 
 * **Names** are numbers; **processes** an inductive type `Proc` with the
   nine constructors of section 1; free and bound names, renaming,
-  α-equivalence and `≡` (the relation [`SCong`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Proc.lean#L134-L164 "PiDILL.SCong"),
+  α-equivalence and `≡` (the relation [`SCong`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Proc.lean#L134-L164 "PiDILL.SCong"),
   written `≡ₛ`) and reduction `⟶` are defined as in CPT §2.
 * **Types** are the formulas of the Lean DILL.
 * **A judgment** `Γ; Δ ⊢ P :: z:C` is a structure
-  [`PJ`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Typing.lean#L41-L53 "PiDILL.PJ"), with lists for the zones.
+  [`PJ`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Typing.lean#L41-L53 "PiDILL.PJ"), with lists for the zones.
 * **The type system** is one inductive family
-  [`Typ`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Typing.lean#L61-L160 "PiDILL.Typ") `: PJ → Type`, with eighteen constructors: one
+  [`Typ`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Typing.lean#L61-L160 "PiDILL.Typ") `: PJ → Type`, with eighteen constructors: one
   for each of the seventeen rules of CPT Fig. 2, and `equiv`, the prose's
   "typing modulo `≡`". A term of `Typ j` is a typing of `j`, as data.
 * **Where the source is silent** the choice is ours, and is recorded
@@ -252,7 +252,7 @@ here.
   bound name by swapping it with a fresh one (U3).
 * **Erasure to DILL**: forgetting processes and names turns a typing into
   a DILL derivation of its sequent
-  ([`PJ.seq`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Erase.lean#L17-L19 "PiDILL.PJ.seq")), rule by rule, `equiv` into nothing.
+  ([`PJ.seq`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Erase.lean#L17-L19 "PiDILL.PJ.seq")), rule by rule, `equiv` into nothing.
   This is how the logical side of the correspondence is used: DILL's
   cut elimination, identity expansion and semantics are already proved in
   `calculi/DILL/DILL/`.
@@ -261,7 +261,7 @@ here.
 
     def PiDILL.Typ.erase {j : PJ} : Typ j → DILL.Fam true j.seq
 
-*Lean:* [`PiDILL.Typ.erase`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Erase.lean#L21-L46) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.Typ.erase`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Erase.lean#L21-L46) · PROVED · axioms: `Quot.sound`, `propext`
 
 ## 7. What is proved
 
@@ -278,7 +278,7 @@ name of its judgment. The source relies on it and does not state it.
       where PiDILL.FnDeclared :=
         ∀ (j : PJ) (a : Typ j) (n : Name), n ∈ j.proc.fn → n ∈ j.names
 
-*Lean:* [`PiDILL.fnDeclared`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Basic.lean#L448-L456) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.fnDeclared`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Basic.lean#L448-L456) · PROVED · axioms: `Quot.sound`, `propext`
 
 **G1a. Soundness.** What is typable is valid in DILL's phase semantics:
 by erasure and DILL's soundness.
@@ -289,7 +289,7 @@ by erasure and DILL's soundness.
       where PiDILL.Soundness :=
         ∀ (j : PJ), Nonempty (Typ j) → DILL.Valid j.seq
 
-*Lean:* [`PiDILL.soundness`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Results.lean#L12-L14) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.soundness`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Results.lean#L12-L14) · PROVED · axioms: `Quot.sound`, `propext`
 
 **G1b. Extraction** (CPT Fig. 3): a DILL derivation that uses only the
 rules of the figure, at a judgment with distinct names, *is* a typing of
@@ -307,7 +307,7 @@ started with.
                 (d : DILL.Fam true { unr := tys Γ, lin := tys Δ, goal := C }) →
                   d.inPi = true → (P : Proc) × { t : Typ (Γ ⨾ Δ ⊢ P ∷ z ⦂ C) // t.erase = d }
 
-*Lean:* [`PiDILL.extraction`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Identity.lean#L883-L886) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.extraction`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Identity.lean#L883-L886) · PROVED · axioms: `Quot.sound`, `propext`
 
 **G1c. Completeness for session types**: a DILL sequent of session
 types that is derivable at all is the sequent of some typing.
@@ -321,7 +321,7 @@ types that is derivable at all is the sequent of some typing.
             (∀ (A : DILL.Form), A ∈ C :: (tys Γ ++ tys Δ) → isSession A = true) →
               DILL.Derivable { unr := tys Γ, lin := tys Δ, goal := C } → ∃ (P : Proc), Nonempty (Typ (Γ ⨾ Δ ⊢ P ∷ z ⦂ C))
 
-*Lean:* [`PiDILL.completeness`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Completeness.lean#L80-L88) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.completeness`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Completeness.lean#L80-L88) · PROVED · axioms: `Quot.sound`, `propext`
 
 **G2. Identity** (CPT Prop. 3.1): at every session type `A` there is a
 cut-free *forwarder*, a process that uses `x:A` and provides `y:A`, with
@@ -339,7 +339,7 @@ no free name but `x` and `y`.
                   (P : Proc) ×
                     { t : Typ (Γ ⨾ [(x, A)] ⊢ P ∷ y ⦂ A) // t.cutFree = true ∧ ∀ (n : Name), n ∈ P.fn → n = x ∨ n = y }
 
-*Lean:* [`PiDILL.identity`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Identity.lean#L318-L321) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.identity`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Identity.lean#L318-L321) · PROVED · axioms: `Quot.sound`, `propext`
 
 The source says *exactly* the free names `x, y`. That is false at `A = 1`:
 
@@ -347,7 +347,7 @@ The source says *exactly* the free names `x, y`. That is false at `A = 1`:
 
     G2′: for x ≠ y, some P with ·; x:1 ⊢ P :: y:1 has both x and y free        REFUTED
 
-*Lean, in paraphrase:* [`PiDILL.not_identityExactAtOne`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Identity.lean#L16-L26) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean, in paraphrase:* [`PiDILL.not_identityExactAtOne`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Identity.lean#L16-L26) · PROVED · axioms: `Quot.sound`, `propext`
 
 The PROVED in that caption is of the negation, at `x = 0`, `y = 1`: a
 channel of type `1` never occurs free in a typed process.
@@ -361,7 +361,7 @@ channel of type `1` never occurs free in a typed process.
         ∀ (Γ Δ : List Hyp) (P Q : Proc) (z : Name) (C : DILL.Form),
           Nonempty (Typ (Γ ⨾ Δ ⊢ P ∷ z ⦂ C)) → P ⟶ Q → Nonempty (Typ (Γ ⨾ Δ ⊢ Q ∷ z ⦂ C))
 
-*Lean:* [`PiDILL.subjectReduction`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Continuation.lean#L775-L778) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.subjectReduction`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Continuation.lean#L775-L778) · PROVED · axioms: `Quot.sound`, `propext`
 
 The proof follows the source's route through a labelled transition
 system for processes, the fact that `≡` keeps transitions, equivariance
@@ -369,7 +369,7 @@ of typing under swapping names, and one lemma for each principal cut
 (CPT Lemmas A.2–A.10); it is the longest of the development.
 
 **G4. Progress**, deadlock freedom (CPT Thm 4.5): a closed system, typed
-at `·; · ⊢ P :: x:1`, that is [`Live`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Statements.lean#L81-L84 "PiDILL.Live") (it has an
+at `·; · ⊢ P :: x:1`, that is [`Live`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Statements.lean#L81-L84 "PiDILL.Live") (it has an
 action at the top, up to `≡` and restrictions) can make a step.
 
 <!-- lean: PiDILL.progress -->
@@ -378,10 +378,10 @@ action at the top, up to `≡` and restrictions) can make a step.
       where PiDILL.Progress :=
         ∀ (P : Proc) (x : Name), Nonempty (Typ ([] ⨾ [] ⊢ P ∷ x ⦂ DILL.Form.one)) → Live P → ∃ (Q : Proc), P ⟶ Q
 
-*Lean:* [`PiDILL.progress`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Progress.lean#L289-L304) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.progress`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Progress.lean#L289-L304) · PROVED · axioms: `Quot.sound`, `propext`
 
 **G7. Termination** [PCPT12, Thm 4.17] is stated,
-[`Termination`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Statements.lean#L138-L144 "PiDILL.Termination"), and OPEN:
+[`Termination`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Statements.lean#L138-L144 "PiDILL.Termination"), and OPEN:
 
     ∀ j : PJ, Nonempty (Typ j) → ¬ ∃ f : Nat → Proc, f 0 = j.proc ∧ ∀ n, f n ⟶ f (n + 1)
 
@@ -399,7 +399,7 @@ transcription is right.
 
 **The explorer.** The library's explorer turns a calculus into a *proof
 system* of moves: a move names a rule by its data, and a function
-[`step`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Move.lean#L294-L297 "PiDILL.step") gives its premises at a judgment, or the
+[`step`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Move.lean#L294-L297 "PiDILL.step") gives its premises at a judgment, or the
 reason it does not apply. Two theorems tie the moves to the family: each
 move that applies is a rule of `Typ` (S1), and every typing is made of
 moves (S2), so the explorer neither accepts nor refuses more than the
@@ -416,7 +416,7 @@ rules.
       where PiDILL.FamToDer :=
         ∀ (j : PJ) (a : Typ j), Nonempty (ProofTools.Explore.Der S j)
 
-*Lean:* [`PiDILL.step_sound`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Move.lean#L327-L447) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.famToDer`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Move.lean#L760-L761) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.step_sound`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Move.lean#L327-L447) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.famToDer`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Move.lean#L760-L761) · PROVED · axioms: `Quot.sound`, `propext`
 
 On top of `step` the library gives the tactic `pimove` (a move at a time
 in the editor, with queries that list what applies, and refusals that
@@ -424,10 +424,10 @@ say why), `#walk` to look at a derivation node by node, and two
 certificates of a derivation that the kernel checks with no tactic (a
 tree of moves, and a script). Part III uses them.
 
-**The run.** [`reducts`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Run.lean#L242-L248 "PiDILL.reducts") lists reducts of a
+**The run.** [`reducts`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Run.lean#L242-L248 "PiDILL.reducts") lists reducts of a
 process: it brings the process to a standard form
 `(νn⃗)(G₁ ∣ … ∣ Gₖ)` and tries every pair of threads against the
-reduction rules. [`run`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Run.lean#L268-L274 "PiDILL.run") `n P` follows the first reduct,
+reduction rules. [`run`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Run.lean#L268-L274 "PiDILL.run") `n P` follows the first reduct,
 at most `n` steps. Every reduct listed is one (R1), and with G3 a run
 from a typed process stays typed (R3):
 
@@ -438,7 +438,7 @@ from a typed process stays typed (R3):
     theorem PiDILL.typedRun {Γ Δ : List Hyp} {P : Proc} {z : Name} {C : DILL.Form} (t : Nonempty (Typ (Γ ⨾ Δ ⊢ P ∷ z ⦂ C)))
       (n : Nat) (Q : Proc) : Q ∈ run n P → Nonempty (Typ (Γ ⨾ Δ ⊢ Q ∷ z ⦂ C))
 
-*Lean:* [`PiDILL.reducts_sound`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Run.lean#L250-L264) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.typedRun`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/TypedRun.lean#L14-L18) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.reducts_sound`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Run.lean#L250-L264) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.typedRun`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/TypedRun.lean#L14-L18) · PROVED · axioms: `Quot.sound`, `propext`
 
 The function is not complete: it moves a restriction out of a parallel
 composition only where scope extrusion allows it as the process stands,
@@ -449,10 +449,10 @@ with no renaming of bound names, and lists nothing where it does not
 
     R4: for every reduction P ⟶ Q, some Q′ in reducts P has Q′ ≡ Q        REFUTED
 
-*Lean, in paraphrase:* [`PiDILL.not_reducts_complete`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Run.lean#L337-L349) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean, in paraphrase:* [`PiDILL.not_reducts_complete`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Run.lean#L337-L349) · PROVED · axioms: `Quot.sound`, `propext`
 
 The PROVED in that caption is of the negation, at
-[`incompleteWitness`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Run.lean#L331-L335 "PiDILL.incompleteWitness").
+[`incompleteWitness`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Run.lean#L331-L335 "PiDILL.incompleteWitness").
 
 **The tests.** Each move is tested where it applies and where it is
 refused; every refusal message is pinned; the source's typings are built
@@ -474,7 +474,7 @@ Bruijn indices), so that α-equivalence becomes equality; restrictions are
 pulled out at each level, `0` and unused restrictions dropped; and two
 normal forms are compared level by level, up to a permutation of the
 level's binders and threads, by an exhaustive search. The function
-[`scongB`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/CongDecide.lean#L22-L24 "PiDILL.scongB") is proved to answer `true` exactly when the
+[`scongB`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/CongDecide.lean#L22-L24 "PiDILL.scongB") is proved to answer `true` exactly when the
 processes are congruent:
 
 <!-- lean: PiDILL.scongDecider -->
@@ -483,12 +483,12 @@ processes are congruent:
       where PiDILL.SCongDecider :=
         { f : Proc → Proc → Bool // ∀ (P Q : Proc), f P Q = true ↔ P ≡ₛ Q }
 
-*Lean:* [`PiDILL.scongDecider`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/CongDecide.lean#L29-L30) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.scongDecider`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/CongDecide.lean#L29-L30) · PROVED · axioms: `Quot.sound`, `propext`
 
 **G8a, a certifier for `≡`.** A certificate is a term of
-[`SCc`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Cong.lean#L25-L67 "PiDILL.SCc"), a proof of `≡ₛ` written as data, one step per
+[`SCc`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Cong.lean#L25-L67 "PiDILL.SCc"), a proof of `≡ₛ` written as data, one step per
 clause of the definition; its checker is
-[`SCc.check`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Cong.lean#L82-L112 "PiDILL.SCc.check"). It is sound, and complete as a
+[`SCc.check`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Cong.lean#L82-L112 "PiDILL.SCc.check"). It is sound, and complete as a
 format: every true congruence has a certificate.
 
 <!-- lean: PiDILL.scongCertifier PiDILL.cd_scongCertifier_complete -->
@@ -501,7 +501,7 @@ format: every true congruence has a certificate.
       where PiDILL.SCongCertifierComplete :=
         fun (K : SCongCertifier) => ∀ (s : SCongSpec), SCongHolds s → ∃ (c : SCc), K.check s c = true
 
-*Lean:* [`PiDILL.scongCertifier`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/SCCertifier.lean#L37-L40) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.cd_scongCertifier_complete`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/SCCertifier.lean#L45-L49) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.scongCertifier`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/SCCertifier.lean#L37-L40) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.cd_scongCertifier_complete`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/SCCertifier.lean#L45-L49) · PROVED · axioms: `Quot.sound`, `propext`
 
 **G8b, a certifier against `≡`.** A refutation names a reason: a name
 free on one side only, a different number of prefixes of one kind at one
@@ -516,7 +516,7 @@ which makes it complete.
 
     theorem PiDILL.cd_scongRefuter_complete (s : SCongSpec) (h : ¬SCongHolds s) : scongRefuter.check s SCr.nf = true
 
-*Lean:* [`PiDILL.scongRefuter`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/SCCertifier.lean#L164-L167) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.cd_scongRefuter_complete`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/SCCertifier.lean#L169-L175) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.scongRefuter`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/SCCertifier.lean#L164-L167) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.cd_scongRefuter_complete`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/SCCertifier.lean#L169-L175) · PROVED · axioms: `Quot.sound`, `propext`
 
 **Two times.** The work is split as LeanCertify intends. *At the first
 time*, a compiled runner, `pidillcong` (`PiDILL/CongRun.lean`, built by
@@ -733,7 +733,7 @@ kernel evaluates the check. The certificates are exactly the proofs of
 
     theorem PiDILL.SCc.complete {P Q : Proc} (h : P ≡ₛ Q) : ∃ (c : SCc), c.check = some (P, Q)
 
-*Lean:* [`PiDILL.SCc.check_sound`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Cong.lean#L132-L221) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.SCc.complete`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Cong.lean#L253-L277) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.SCc.check_sound`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Cong.lean#L132-L221) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.SCc.complete`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Cong.lean#L253-L277) · PROVED · axioms: `Quot.sound`, `propext`
 
 The two certificates used above, and what they prove:
 
@@ -819,7 +819,7 @@ goal shows the view there.
 
 ## 18. Out of the explorer: the typing, and DILL
 
-[`famOfDer`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/Move.lean#L449-L450 "PiDILL.famOfDer") carries a derivation of the explorer to
+[`famOfDer`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/Move.lean#L449-L450 "PiDILL.famOfDer") carries a derivation of the explorer to
 a typing, a term of `Typ`: it is S1 applied at each node. For the three
 derivations above it gives, by `rfl`, the terms written with the
 constructors of `Typ` in
@@ -898,9 +898,9 @@ a cut on one channel (section 4). Written with one binary session for
 each pair of parties (Seller–Buyer1, Seller–Buyer2, Buyer1–Buyer2), the
 sessions form a triangle: a cycle, and a cycle is no tree of cuts. That
 system is in the Lean, as
-[`cyclicSystem`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/TwoBuyer.lean#L248-L250 "PiDILL.TwoBuyer.cyclicSystem"), and its
+[`cyclicSystem`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/TwoBuyer.lean#L248-L250 "PiDILL.TwoBuyer.cyclicSystem"), and its
 untypability is stated as
-[`TwoBuyerCyclicUntypable`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/TwoBuyer.lean#L331-L335 "PiDILL.TwoBuyer.TwoBuyerCyclicUntypable"):
+[`TwoBuyerCyclicUntypable`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/TwoBuyer.lean#L331-L335 "PiDILL.TwoBuyer.TwoBuyerCyclicUntypable"):
 
     ∀ (half : Bool) (x : Name) (C : Form), ¬ Nonempty (Typ ([] ⨾ [] ⊢ cyclicSystem half ∷ x ⦂ C))
 
@@ -992,7 +992,7 @@ share, at G4's judgment `·; · ⊢ P :: z:1`:
       where PiDILL.TwoBuyer.TwoBuyerTyped :=
         ∀ (half : Bool), Nonempty (Typ ([] ⨾ [] ⊢ TwoBuyer.system half ∷ TwoBuyer.z ⦂ DILL.Form.one))
 
-*Lean:* [`PiDILL.TwoBuyer.tb_partiesTyped`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L153-L155) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.TwoBuyer.tb_typed`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L183-L185) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.TwoBuyer.tb_partiesTyped`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L153-L155) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.TwoBuyer.tb_typed`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L183-L185) · PROVED · axioms: `Quot.sound`, `propext`
 
 **Session fidelity**, from G3. What is proved: every process the
 system reduces to, in any number of steps, is typed at the same
@@ -1008,7 +1008,7 @@ after a step.
         ∀ (half : Bool) (Q : Proc),
           TwoBuyer.tb_Reds (TwoBuyer.system half) Q → Nonempty (Typ ([] ⨾ [] ⊢ Q ∷ TwoBuyer.z ⦂ DILL.Form.one))
 
-*Lean:* [`PiDILL.TwoBuyer.tb_fidelity`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L195-L197) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.TwoBuyer.tb_fidelity`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L195-L197) · PROVED · axioms: `Quot.sound`, `propext`
 
 **Deadlock freedom**, from G4: every process the system reduces to that
 is live reduces.
@@ -1019,7 +1019,7 @@ is live reduces.
       where PiDILL.TwoBuyer.TwoBuyerDeadlockFree :=
         ∀ (half : Bool) (Q : Proc), TwoBuyer.tb_Reds (TwoBuyer.system half) Q → Live Q → ∃ (R : Proc), Q ⟶ R
 
-*Lean:* [`PiDILL.TwoBuyer.tb_deadlockFree`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L199-L202) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.TwoBuyer.tb_deadlockFree`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L199-L202) · PROVED · axioms: `Quot.sound`, `propext`
 
 **Deadlock freedom, applied to the protocol's own states.** The
 theorem above has `Live Q` as a hypothesis; that it bites on this
@@ -1033,7 +1033,7 @@ function that produced the run.
       where PiDILL.TwoBuyer.TwoBuyerRunLive :=
         ∀ (half : Bool) (Q : Proc), Q ∈ (run 20 (TwoBuyer.system half)).dropLast → Live Q
 
-*Lean:* [`PiDILL.TwoBuyer.tb_runLive`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/TwoBuyerLive.lean#L36-L38) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.TwoBuyer.tb_runLive`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/TwoBuyerLive.lean#L36-L38) · PROVED · axioms: `Quot.sound`, `propext`
 
 **The runs end by reduction.** The last process of each run is `≡ 0`
 and has no reduction at all, so a run's end is a fact about `⟶`, not
@@ -1045,7 +1045,7 @@ only about the step function (which is known incomplete, R4).
       where PiDILL.TwoBuyer.TwoBuyerEndStuck :=
         ∀ (half : Bool), ∃ (P : Proc), TwoBuyer.tb_final half = some P ∧ ¬∃ (R : Proc), P ⟶ R
 
-*Lean:* [`PiDILL.TwoBuyer.tb_endStuck`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/TwoBuyerLive.lean#L47-L50) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.TwoBuyer.tb_endStuck`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/TwoBuyerLive.lean#L47-L50) · PROVED · axioms: `Quot.sound`, `propext`
 
 **The two branches.** In the accept branch the run makes 14 reductions
 (two for each of the seven exchanges: title, quote, quote, share, `ok`,
@@ -1086,7 +1086,7 @@ quit branch. The two statements:
               TwoBuyer.tb_final false = some P ∧
                 reducts P = [] ∧ sf P = some (ns, []) ∧ ∀ (n : Name), n ∈ TwoBuyer.tb_okNames → ¬n ∈ ns
 
-*Lean:* [`PiDILL.TwoBuyer.tb_acceptRun`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L227-L237) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.TwoBuyer.tb_quitRun`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L239-L249) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.TwoBuyer.tb_acceptRun`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L227-L237) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.TwoBuyer.tb_quitRun`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L239-L249) · PROVED · axioms: `Quot.sound`, `propext`
 
 **Facts of `≡`, at two times** (section 9). The protocol raises ten
 questions of `≡`: each party's process against the rules' process
@@ -1109,7 +1109,7 @@ those facts:
       where PiDILL.TwoBuyer.TwoBuyerSharesDiffer :=
         ¬TwoBuyer.system true ≡ₛ TwoBuyer.system false
 
-*Lean:* [`PiDILL.TwoBuyer.tb_flat`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L271-L275) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.TwoBuyer.tb_sharesDiffer`](https://github.com/fairflow/proof-tools/blob/1e0917f/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L277-L279) · PROVED · axioms: `Quot.sound`, `propext`
+*Lean:* [`PiDILL.TwoBuyer.tb_flat`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L271-L275) · PROVED · axioms: `Quot.sound`, `propext`; [`PiDILL.TwoBuyer.tb_sharesDiffer`](https://github.com/fairflow/proof-tools/blob/c150fa4/calculi/DILL/PiDILL/TwoBuyerProofs.lean#L277-L279) · PROVED · axioms: `Quot.sound`, `propext`
 
 The second says that Buyer1's choice is no matter of `≡`: the two
 systems are different processes, not two ways of writing one.
