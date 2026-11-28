@@ -109,3 +109,41 @@ the witness is `[s, tea]`, not `[s]`, which a first try got wrong.
 G5 (Thm 4.1) and G6 (Thm 4.3): they need the conversions of CPT
 Figs 4–6 as a relation on DILL derivations, a further transcription.
 Normalisation (standing entry 4): its source is to be read first.
+
+## Run (`PiDILL/Run.lean`)
+
+Not read back: they are statements about a function of ours, not items
+of the source.
+
+### R1. Every process listed is a reduct
+
+    ∀ P Q, Q ∈ reducts P → P ⟶ Q
+
+`reducts_sound`. **PROVED**, within `[propext, Quot.sound]`.
+Screened by the kernel on the source's systems (`PiDILL/RunTest.lean`):
+the system of p. 9 runs in three communications to
+`(νs)(νtea)(νcc)(νrc)(0 ∣ (0 ∣ 0))`, which has no reduct; the replicated
+server with one client runs in four reductions (R!, then the session) to
+the replicated server alone, which has none.
+
+### R2. A run is a chain of reductions
+
+    ∀ n P, Steps (run n P)
+
+`run_steps`. **PROVED**.
+
+### R3. With G3, a run stays typed
+
+    SubjectReduction → Nonempty (Typ (Γ ⨾ Δ ⊢ P ∷ z ⦂ C)) →
+      ∀ n, ∀ Q ∈ run n P, Nonempty (Typ (Γ ⨾ Δ ⊢ Q ∷ z ⦂ C))
+
+`run_typed`. **PROVED** as a conditional; what it gives without its
+hypothesis is OPEN with G3.
+
+### R4. Completeness of the function, up to `≡`
+
+    ∀ P Q, P ⟶ Q → ∃ Q' ∈ reducts P, Q' ≡ₛ Q
+
+`ReductsComplete`. **REFUTED**: `not_reducts_complete`, at
+`(νa)x⟨a⟩.0 ∣ x(z).a⟨a⟩.0`, whose restriction must be renamed before it
+can move over a receiver in which `a` is free.

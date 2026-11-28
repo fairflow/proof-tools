@@ -143,6 +143,52 @@ policy).
 * **Cost to reverse**: a stage (a bridge to CSlib's `LTS` is a map, if
   the shapes are kept alike).
 
+## 2026-11-28 18:50 GMT. A word of the reviewer: go on
+
+* **The words**: "Ok continue with the π-calculus plan".
+* **What it is**: a command: the campaign resumes after the toolchain
+  exchange (which is with the Calculus campaign manager, and is not this
+  campaign's).
+* **What it changes**: nothing in the plan.
+
+## 2026-11-28 18:53 GMT. G3 and the explorer handed to two agents
+
+* **Decided**: subject reduction (G3) to one agent, by brief 2-2, along
+  the source's route (Fig. 1's transition system, Prop. 2.5, Lemma A.1,
+  the principal Lemmas A.2–A.10, Thm A.1), with equivariance of the
+  typing under swapping as the one general lemma; the explorer (Adopt,
+  steps 5 to 8) to a second agent, by brief 1-5 (18:56), modelled on
+  DILL's own. Each writes only the files its brief names; the operator
+  builds and runs their results before anything is recorded.
+* **Not taken**: doing either in this session (its history is long, and
+  was compacted once); a hypersequent-style auxiliary typing for G3
+  (offered to the agent as the other route).
+* **The explorer's `equiv` move** carries a certificate of `≡ₛ` as data,
+  checked by a function proved sound: `≡ₛ` is not decided here.
+* **Cost to reverse**: none; the briefs are the record.
+
+## 2026-11-28 19:00 GMT. Run: a one-step function, sound, at level 1
+
+* **Decided**: `reducts : Proc → List Proc` (`PiDILL/Run.lean`) puts the
+  process in a standard form `(νn⃗)(G₁ ∣ … ∣ Gₖ)` and tries every ordered
+  pair of threads against RC, R!, RL, RR. A restriction is pulled out of
+  a parallel composition only where Sν∣ allows it as it stands; where it
+  does not, nothing is listed. `reducts_sound` (PROVED): every process
+  listed is a reduct. Completeness up to `≡` is REFUTED for this function
+  (`not_reducts_complete`, a process whose restriction must be renamed
+  before it moves).
+* **Not taken**: renaming bound names to fresh ones in the standard form,
+  which would make the function complete on more processes and the proof
+  of soundness longer (`swap` lemmas in the standard form); deciding
+  `⟶` (OPEN: whether a complete function exists here was not asked).
+* **The typed reading**: `run_typed` (PROVED) says that, given G3, every
+  process of a run from a typed process is typed at the same judgment;
+  it takes `SubjectReduction` as a hypothesis, so it is as strong as G3,
+  which is OPEN.
+* **Not in CSlib's shape yet**: the one-step function is the transition
+  relation of an `LTS` with the one label τ; the bridge was not written.
+* **Cost to reverse**: none.
+
 ## Stops
 
 | date | what was asked, and why only the reviewer can answer it | what went on meanwhile | the answer, in the reviewer's words |
