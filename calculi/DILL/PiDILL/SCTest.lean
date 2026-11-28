@@ -24,10 +24,14 @@ open PiDILL Proc Source SCP
 
 /-! ## The lints (R2, R3) -/
 
-#certify_structural scongCertifier
-#certify_statement scongCertifier
-#certify_structural scongRefuter
-#certify_statement scongRefuter
+/-- info: R3 passes: the evaluation path of scongCertifier is structural -/
+#guard_msgs in #certify_structural scongCertifier
+/-- info: R2 passes: the property of scongCertifier mentions no budget -/
+#guard_msgs in #certify_statement scongCertifier
+/-- info: R3 passes: the evaluation path of scongRefuter is structural -/
+#guard_msgs in #certify_structural scongRefuter
+/-- info: R2 passes: the property of scongRefuter mentions no budget -/
+#guard_msgs in #certify_statement scongRefuter
 
 /-! ## Negative tests (R9) -/
 
