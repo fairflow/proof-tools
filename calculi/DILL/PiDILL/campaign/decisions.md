@@ -204,6 +204,18 @@ policy).
   constructively, and not what the source states.
 * **Cost to reverse**: none.
 
+## 2026-11-28 19:08 GMT. A deadline from the directing session: the toolchain move
+
+* **What**: the Calculus campaign manager moves `proof-tools` to Lean
+  v4.36.0 from 23:59 tonight, at the reviewer's word to it (its plan,
+  `~/Lean/built/toolchain-plan/toolchain-plan-v2.md` §8). This campaign
+  commits and pushes what is built by 23:30, and does not rebase onto
+  `main` after 23:59 until that session reports.
+* **Agreed**: repairs inside `calculi/DILL` that v4.36.0 needs are made
+  here, as commits on this session's branch, fetched from the local
+  repository (never pushed). Pinned messages and the kernel's times are
+  measured again after the move.
+
 ## Stops
 
 | date | what was asked, and why only the reviewer can answer it | what went on meanwhile | the answer, in the reviewer's words |
