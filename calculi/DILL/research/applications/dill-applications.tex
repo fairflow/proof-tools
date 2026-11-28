@@ -1,0 +1,467 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{cmll}
+\usepackage{mathpartir}
+\usepackage{booktabs,tabularx,array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!35!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\tagv}{\textsuperscript{\textsf{\scriptsize v}}}
+\newcommand{\tagc}{\textsuperscript{\textsf{\scriptsize c}}}
+\newcommand{\tagj}{\textsuperscript{\textsf{\scriptsize j}}}
+\newcommand{\seq}[3]{#1\mathrel{;}#2\Longrightarrow #3}
+\newcommand{\proc}[4]{#1\mathrel{;}#2\vdash #3 \mathrel{::} #4}
+\newcommand{\lolli}{\multimap}
+\newcommand{\aff}[2]{\langle #1\rangle #2}
+
+\theoremstyle{definition}
+\newtheorem{stmt}{Statement}
+
+\title{Applications of Dual Intuitionistic Linear Logic,\\
+and Two Candidates for Lean}
+\author{Prepared for Matthew Fairtlough by Claude (Opus 5.5)\\
+\small proof-tools, \texttt{calculi/DILL/research/applications}}
+\date{28 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dual intuitionistic linear logic (DILL) presents intuitionistic linear
+logic with two zones of hypotheses, $\seq{\Gamma}{\Delta}{C}$: an
+unrestricted zone $\Gamma$, which admits weakening and contraction, and a
+linear zone $\Delta$, which does not. This report surveys the concrete
+applications of that judgment, compares them, and selects two for
+adoption in Lean~4 with computation the kernel can check. The two
+best-documented applications are session types read as linear
+propositions (Caires and Pfenning), where DILL's rules are the typing
+rules of a $\pi$-calculus and cut reduction is communication, and linear
+logical frameworks and linear logic programming (LLF, CLF and Celf,
+Lolli). Two further applications state their judgment exactly in DILL's
+form: authorization logics with consumable credentials (Garg, Bauer,
+Bowers, Pfenning and Reiter), and the story worlds of Martens's Ceptre.
+Quantum circuit languages (QWIRE, Proto-Quipper) have the same two-zone
+shape but take it from Benton's linear/non-linear logic, not from DILL.
+The two candidates selected are (1)~$\pi$DILL session types, which turn
+the existing mechanised DILL, with cut elimination as a function, into a
+certified evaluator of processes; and (2)~the linear authorization
+logic, where the Lean kernel acts as the reference monitor's proof
+checker and the existing saturated-set refuter yields a checked
+certificate of denial. Lolli's input/output resource management is
+recommended as the search method for both.
+\end{abstract}
+
+\section*{How to read this report}
+
+The material was gathered by a research run of 106 agents (five search
+angles; 24 sources fetched; 120 claims extracted, each with a quotation;
+25 claims put to three independent verifiers, of which 21 survived),
+followed by a reading of the downloaded sources. Each claim carries one
+of three marks:
+\begin{itemize}
+\item[\tagv] verified by at least two of three independent verifiers
+  against the source;
+\item[\tagc] checked against the text of the downloaded source in the
+  course of writing this report, but not put to the verifiers;
+\item[\tagj] a judgment of this report, not a claim of any source.
+\end{itemize}
+Three of the four claims that the verifiers refuted are, on the text of
+the source, correct: Rast's type checker does decide its constraints by
+Cooper's algorithm for Presburger arithmetic (\citep{DasPfenning22Rast},
+abstract and \S 2)\tagc; Concurrent C0 does not implement shared channels
+(``these are not presently in CC0'', \citep{WillseyPrabhuPfenning17},
+\S 2)\tagc; and the ELP~1996 paper does not prove its resource-management
+theorems (``We do not provide proofs'', \citep{CervesatoHodasPfenning96},
+\S 1)\tagc. The report uses the source text in each case. Every source
+cited is kept in \texttt{sources/}, with its extracted text in
+\texttt{text/}; Section~\ref{sec:sources} lists them.
+
+\section{The logic, and what is decidable in it}
+
+Barber's DILL \citep{Barber96} and the judgmental reconstruction of
+Chang, Chaudhuri and Pfenning \citep{ChangChaudhuriPfenning03} give the
+sequent $\seq{\Gamma}{\Delta}{C}$. The unrestricted zone is passed whole
+to every premise; the linear zone is divided by the multiplicative rules
+($\otimes$R, $\lolli$L, cut) and shared by the additive ones. The
+exponential lives in the zone structure:
+\begin{mathpar}
+\inferrule*[right=$!$R]{\seq{\Gamma}{\cdot}{A}}{\seq{\Gamma}{\cdot}{!A}}
+\and
+\inferrule*[right=$!$L]{\seq{\Gamma,A}{\Delta}{C}}{\seq{\Gamma}{\Delta,!A}{C}}
+\and
+\inferrule*[right=copy]{\seq{\Gamma,A}{\Delta,A}{C}}{\seq{\Gamma,A}{\Delta}{C}}
+\end{mathpar}
+with two cuts, one for each zone:
+\begin{mathpar}
+\inferrule*[right=cut]{\seq{\Gamma}{\Delta}{A} \\ \seq{\Gamma}{\Delta',A}{C}}{\seq{\Gamma}{\Delta,\Delta'}{C}}
+\and
+\inferrule*[right=cut$!$]{\seq{\Gamma}{\cdot}{A} \\ \seq{\Gamma,A}{\Delta}{C}}{\seq{\Gamma}{\Delta}{C}}
+\end{mathpar}
+Benton's linear/non-linear logic (LNL) \citep{Benton94} gives the same
+split semantically, as a symmetric monoidal adjunction between a
+symmetric monoidal closed category and a cartesian closed one, and as a
+logic with a term calculus\tagc. Several applications below take their
+two zones from LNL rather than from Barber; the comparison records which.
+
+Decidability bounds every application's computational content.
+Provability in propositional linear logic with $!$ is undecidable, and so
+is the intuitionistic fragment; without $!$ (multiplicative-additive
+linear logic, DILL with an empty unrestricted zone) it is
+PSPACE-complete \citep{LincolnMitchellScedrovShankar92}\tagc. Whether the
+multiplicative-exponential fragment MELL is decidable is open; its
+provability is Tower-hard, already in the affine case, and the bounds of
+Lazi\'c and Schmitz hold for the intuitionistic versions as well
+\citep{LazicSchmitz15}\tagc. A complete decision procedure for DILL
+therefore exists only on fragments, and a search with $!$ must have a
+budget.
+
+\section{The applications}
+
+\subsection{Session types as linear propositions}
+
+Caires and Pfenning \citep{CairesPfenning10} give a type system for the
+synchronous $\pi$-calculus with binary guarded choice that corresponds
+exactly to the sequent calculus of DILL; linear propositions are session
+types assigned to channel names\tagv. The journal version, with Toninho
+\citep{CairesPfenningToninho16}, states the system in Barber's style as
+$\pi$DILL and adds a classical counterpart\tagv. The judgment is
+\[
+  \proc{\Gamma}{\Delta}{P}{z{:}C},
+\]
+and DILL's rules become process constructors\tagv:
+\begin{mathpar}
+\inferrule*[right=T$\otimes$R]{\proc{\Gamma}{\Delta}{P}{y{:}A} \\ \proc{\Gamma}{\Delta'}{Q}{x{:}B}}
+  {\proc{\Gamma}{\Delta,\Delta'}{(\nu y)\,x\langle y\rangle.(P\mid Q)}{x{:}A\otimes B}}
+\and
+\inferrule*[right=Tcopy]{\proc{\Gamma,u{:}A}{\Delta,y{:}A}{P}{T}}
+  {\proc{\Gamma,u{:}A}{\Delta}{(\nu y)\,u\langle y\rangle.P}{T}}
+\and
+\inferrule*[right=Tcut$!$]{\proc{\Gamma}{\cdot}{P}{y{:}A} \\ \proc{\Gamma,u{:}A}{\Delta}{Q}{T}}
+  {\proc{\Gamma}{\Delta}{(\nu u)(!u(y).P\mid Q)}{T}}
+\end{mathpar}
+So $!$R types a replicated server, $!$L is silent, and copy is where a
+fresh session is spawned from the shared server, under cut$!$\tagv.
+
+\emph{Computational content.} Cut reduction is process reduction. If
+$P\to Q$ for the process extracted from a derivation $D$, there is $E$
+with $D \equiv\Rightarrow\equiv E$ extracting $Q$
+(\citep{CairesPfenning10}, Thm~5.3; \citep{CairesPfenningToninho16},
+Thm~4.1); every principal proof reduction yields a process step (Thm~5.5,
+resp.\ 4.3); proof conversions give process equivalences (Thm~5.4);
+subject reduction follows (Thm~5.6, resp.\ 4.4)\tagv. A closed live
+process typed $\proc{\cdot}{\cdot}{P}{x{:}1}$ can always reduce, so
+well-typed systems are free of deadlock (Thm~5.8)\tagc. The
+correspondence is step by step and up to structural congruence, and the
+journal version sets aside a group of commuting conversions\tagv.
+
+\emph{Implementations.} Rast \citep{DasPfenning22Rast,DasPfenning20RastFSCD}
+implements session-typed programs with arithmetic refinements and with
+ergometric (work) and temporal (span) types\tagv; its type checker decides
+its constraints by Cooper's algorithm, with a heuristic for non-linear
+ones\tagc. Concurrent C0 \citep{WillseyPrabhuPfenning17} makes channel
+references linear (renamed, never copied) and compiles to C or Go\tagv;
+it has the linear channels only\tagc. Nomos \citep{Das21}, a language for
+digital contracts, has a judgment $\Psi;\Gamma;\Delta\vdash_q P :: (x_m{:}A)$
+of the same shape with a linear-time bidirectional type checker, but its
+shared/linear layering is credited to adjoint logic and LNL, and the
+thesis does not cite Barber\tagv.
+
+\emph{Mechanisations.} Sano, Kavanagh and Pientka \citep{SanoKavanaghPientka23}
+mechanise type preservation for a fragment of Wadler's classical
+processes in Beluga, without exponentials, enforcing linearity by
+predicates over a structural context; they list earlier Agda and Coq
+mechanisations with explicit linear contexts\tagc. None found in this run
+covers $\pi$DILL with its unrestricted zone, and none is in Lean.
+
+\subsection{Linear logical frameworks}
+
+LLF extends LF with $\lolli$, $\&$ and $\top$; CLF \citep{WatkinsCervesatoPfenningWalker02}
+extends LLF conservatively with $\otimes$, $1$, $!$ and $\exists$ inside a
+monad. CLF's object typing is stated ``over a pair of contexts
+$\Gamma;\Delta$ in the style of dual intuitionistic linear logic'', and
+types never depend on linear variables\tagv. The monad is the lax
+modality in Pfenning and Davies' judgmental form\tagc.
+
+\emph{Computational content.} CLF type checking on canonical terms is
+decidable (Thm~11 of \citep{WatkinsCervesatoPfenningWalker02}), by
+syntax-directed rules that, efficiency set aside, try every split of the
+linear zone\tagv. Celf \citep{SchackNielsenSchurmann08}, in Standard ML,
+searches backward and goal-directed outside the monad, and forward by
+multiset rewriting with committed choice inside it; it has no mode,
+termination or coverage checking\tagv. LLF was implemented in Twelf
+\citep{CervesatoLLFPage}\tagv.
+
+\emph{Applications built on CLF.} Martens's Ceptre \citep{Martens15}
+models a story world as the sequent $\seq{\Gamma}{\Delta}{A}$: rules and
+persistent facts in $\Gamma$, the initial state in $\Delta$, the ending as
+$A$\tagc. Ceptre is a restriction of Celf to forward-chaining linear
+rules, with stages, and the thesis proves invariant checking decidable
+for a propositional fragment by vector addition systems\tagc. Cervesato,
+Khan, Reis and \v{Z}uni\'c \citep{CervesatoKhanReisZunic19} give an
+executable specification of an automated trading system in CLF, run in
+Celf; its main invariant (the market is never crossed) is proved on
+paper, and the authors note that such properties lie outside what CLF
+can state\tagc.
+
+\subsection{Linear logic programming}
+
+Lolli's linear hereditary Harrop formulas \citep{HodasMiller94} are
+presented with the sequent $\seq{\Gamma}{\Delta}{G}$, $\Gamma$ read as
+$!\Gamma$\tagv. Bottom-up search with $\otimes$R must guess a division of
+$\Delta$, of which there are $2^n$ for $n$ linear hypotheses. The
+input/output judgment
+\[
+  \Gamma;\Delta_I\setminus\Delta_O\Longrightarrow G,
+  \qquad
+  \seq{\Gamma}{\Delta}{G}\iff\Gamma;\Delta\setminus\cdot\Longrightarrow G,
+\]
+passes the unused part of the zone to the next premise and removes the
+guess \citep{CervesatoHodasPfenning96}\tagv. $\top$ needs a further flag
+(RM2), and a division into a strict and a non-strict part (RM3); RM3 ran
+in an ML interpreter of Lolli\tagc. The paper states the soundness and
+completeness of RM1--RM3 without proof and refers to Hodas's dissertation
+for the first two\tagc. The two-zone form here comes from Hodas and
+Miller's system, contemporary with DILL, not from Barber\tagv.
+
+\subsection{Authorization with consumable credentials}
+
+Garg, Bauer, Bowers, Pfenning and Reiter \citep{GargBauerBowersPfenningReiter06}
+build an authorization logic on two judgments,
+\[
+  \seq{\Gamma}{\Delta}{A\ \mathsf{true}}
+  \qquad\text{and}\qquad
+  \seq{\Gamma}{\Delta}{K\ \mathsf{affirms}\ A},
+\]
+with use-once credentials as linear hypotheses and reusable certificates
+in $\Gamma$, the rules init and copy of DILL, and a modality
+$\aff{K}{A}$ whose left rule requires the conclusion to be an affirmation
+of the same principal\tagc. Cut is admissible in five mutually inductive
+parts, including the linear and the unrestricted cut (Thm~1), proved on
+paper by nested induction on the cut formula and the derivations\tagc.
+The paper presents no implementation and says that only fragments of
+the logic can be implemented in a proof-carrying architecture\tagc.
+
+Bowers, Bauer, Garg, Pfenning and Reiter \citep{BowersBauerGargPfenningReiter07}
+deploy consumable credentials in the Grey door-access system at Carnegie
+Mellon: a proof of access is a LolliMon term, and ratifiers use a
+LolliMon interpreter as the checker that each linear credential is used
+exactly once; checking a proof with five reusable and five linear
+credentials takes about 50~ms\tagc. Consumption across proofs needs a
+contract-signing protocol outside the logic\tagc. Garg's thesis
+\citep{Garg09} gives the linear logic BL\textsuperscript{L}, credits the
+judgmental form to Chang et al.\ \citep{ChangChaudhuriPfenning03}, and
+excludes $\top$ and $0$ because they would admit weakening of credentials;
+its proof search tool is sound and complete only for a non-linear
+fragment, and is not a decision procedure\tagc.
+
+\subsection{Quantum circuit languages}
+
+QWIRE's circuit judgment $\Gamma;\Omega\vdash C : W$ has an unrestricted
+context of classical variables and a linear context of wires
+\citep{PaykinRandZdancewic17}\tagc, with type safety and normalisation
+proved, and an embedding in Coq that type-checks wire linearity and
+verifies small circuits \citep{RandPaykinZdancewic18}\tagc. QWIRE names
+Benton's LNL as its design basis, not DILL\tagc. Fu, Kishida and
+Selinger's dependent Proto-Quipper \citep{FuKishidaSelinger22} name
+Barber's DILL among the approaches that keep parameters and states in
+separate zones, and choose a single context with usage annotations
+instead\tagc. The quantum line is therefore a relative of DILL, not an
+application of it.
+
+\subsection{Existing mechanisations of linear logic}
+
+YALLA \citep{LaurentYALLA} proves cut admissibility for full intuitionistic
+linear logic in Rocq, with proofs in \texttt{Type}\tagc. Chaudhuri, Lima
+and Reis \citep{ChaudhuriLimaReis16} prove cut admissibility for a dyadic
+(two-zone) classical MELL in Abella, with a linear cut and a cut on the
+unrestricted zone\tagc. Reis \citep{Reis21} surveys these and a Coq
+development of focused classical linear logic\tagc. None found here is a
+two-zone intuitionistic calculus with cut elimination as a function the
+kernel evaluates, which is what proof-tools already has for DILL.
+
+\section{Comparison}
+
+Table~\ref{tab:shape} compares what the two zones carry; Table~\ref{tab:comp}
+compares what computes and what exists. ``The Lean DILL'' is the
+development in proof-tools, \texttt{calculi/DILL}: the two-zone family
+with both cuts, cut elimination as a function the kernel runs, a
+budgeted proof search, a saturated-set refuter with a checker proved
+sound, and kernel-checked verdicts for a sequent typed at a shell.
+
+\begin{table}[ht]\small
+\caption{What the two zones carry.}\label{tab:shape}
+\begin{tabularx}{\textwidth}{@{}lLLl@{}}
+\toprule
+Application & $\Gamma$ (unrestricted) & $\Delta$ (linear) & Two zones from \\
+\midrule
+$\pi$DILL session types & shared servers $u{:}A$ & session channels & Barber \\
+Nomos & shared channels & linear channels & adjoint logic, LNL \\
+CLF, Celf & persistent assumptions & state, resources & Barber \\
+Ceptre & rules, persistent facts & narrative state & CLF \\
+Lolli & program clauses & linear clauses & Hodas--Miller \\
+Authorization logic & reusable certificates & consumable credentials & Chang et al. \\
+QWIRE & classical variables & wires (qubits, bits) & Benton's LNL \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[ht]\small
+\caption{What computes, what exists, and how much of the Lean DILL is reused (the last column is a judgment\tagj).}\label{tab:comp}
+\begin{tabularx}{\textwidth}{@{}lLLLL@{}}
+\toprule
+Application & Computation & Decidable part & Implementation, mechanisation & Reuse of the Lean DILL \\
+\midrule
+$\pi$DILL & cut reduction as communication & type checking & Rast, CC0, Nomos; Beluga without $!$ & the rules unchanged; cut elimination becomes the evaluator \\
+CLF, Celf & type checking; two-mode search & type checking & Celf, Twelf; none mechanised & small: needs dependent types, a monad, hereditary substitution \\
+Ceptre & multiset rewriting to quiescence & invariants, propositional fragment & Ceptre (SML) & the propositional rules; a new forward semantics \\
+Lolli & goal-directed search & none in general (with $!$) & ML interpreters & a search method for the existing engine \\
+Authorization & proof checking; search & checking; search on fragments & LolliMon checker, PCFS; none mechanised & the rules plus one modality; certifier and refuter \\
+QWIRE & circuit evaluation & type checking & Coq embedding & little: LNL with a host language \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The two candidates}\label{sec:select}
+
+The criteria are those of the question: a small set of rules, a
+decidable part the kernel can run, an existing search, and reuse of what
+proof-tools already has (the family, cut elimination as a function, the
+saturated-set refuter, the budgeted search)\tagj.
+
+\subsection{First: $\pi$DILL session types}
+
+\emph{Why.} Its rules are DILL's rules, with process terms attached; its
+operational semantics is cut reduction. The Lean DILL already has the
+two cuts and cut elimination as a function, so the evaluator of
+well-typed processes is close to built, and subject reduction becomes a
+theorem about a function the kernel runs\tagj. Nothing found in this run
+mechanises $\pi$DILL with its unrestricted zone in any proof assistant.
+
+\emph{Statements to fix first} (each OPEN; to be written as named Lean
+types and screened before any proof):
+\begin{stmt}[typing is derivation]
+For the process syntax of \citep{CairesPfenning10}, a typing derivation
+of $\proc{\Gamma}{\Delta}{P}{z{:}C}$ is the same thing as a derivation
+$D$ of $\seq{\Gamma}{\Delta}{C}$ with $\widehat{D}^z = P$, and
+type checking is a decidable function.
+\end{stmt}
+\begin{stmt}[simulation, after Thm~5.3 of \citep{CairesPfenning10}]
+If $D$ extracts $P$ at $z{:}A$ and $P\to Q$, then there is $E$ with
+$D\equiv\Rightarrow\equiv E$ and $E$ extracts $Q$ at $z{:}A$.
+\end{stmt}
+\begin{stmt}[progress, after Thm~5.8]
+If $\proc{\cdot}{\cdot}{P}{x{:}1}$ and $P$ is live, then $P\to Q$ for some $Q$.
+\end{stmt}
+Computation for the kernel: the checker of Statement~1 as a certifier;
+reduction of a closed typed process by the existing cut elimination,
+with the result's extracted process compared to the source's reduct.
+
+\emph{Risks.} The correspondence is up to structural congruence and
+needs a choice of orientation for the commuting conversions\tagv. The
+cut elimination already proved follows its own strategy, which need not
+be the process reduction of \citep{CairesPfenning10}: a second, step-wise
+reduction relation will be needed beside it\tagj. Channel names bring
+binding, which the present family does not have\tagj.
+
+\subsection{Second: linear authorization with consumable credentials}
+
+\emph{Why.} The judgment is $\seq{\Gamma}{\Delta}{\gamma}$ with one
+modality added, and the excluded connectives ($\top$, $0$) remove the
+rules that complicate DILL's search\tagc. The architecture is
+proof-carrying: a client presents a proof and a monitor checks it
+\citep{BowersBauerGargPfenningReiter07}, which is exactly the pattern of
+a certifier whose check the Lean kernel runs\tagj. Two things would be
+new. The cut theorem of \citep{GargBauerBowersPfenningReiter06} has a
+paper proof only, and would become a function\tagj. And the saturated-set
+refuter, carried over, would give a \emph{denial} that is itself checked:
+a proof that no derivation of the access goal exists from the credentials
+presented, which the deployed systems, whose search is incomplete for
+the linear logic, cannot give\tagj.
+
+\emph{Statements to fix first} (each OPEN):
+\begin{stmt}[cut, after Thm~1, parts 1--3]
+\[
+\begin{aligned}
+&\seq{\Gamma}{\Delta}{A}\ \text{and}\ \seq{\Gamma}{\Delta',A}{\gamma}
+  \ \Rightarrow\ \seq{\Gamma}{\Delta',\Delta}{\gamma},\\
+&\seq{\Gamma}{\cdot}{A}\ \text{and}\ \seq{\Gamma,A}{\Delta'}{\gamma}
+  \ \Rightarrow\ \seq{\Gamma}{\Delta'}{\gamma},\\
+&\seq{\Gamma}{\Delta}{K\ \mathsf{affirms}\ A}\ \text{and}\
+  \seq{\Gamma}{\Delta',A}{K\ \mathsf{affirms}\ C}
+  \ \Rightarrow\ \seq{\Gamma}{\Delta,\Delta'}{K\ \mathsf{affirms}\ C},
+\end{aligned}
+\]
+each as a function on derivations.
+\end{stmt}
+\begin{stmt}[denial]
+If the checker accepts a set $S$ of sequents for the goal
+$j = (\seq{\Gamma}{\Delta}{\aff{K}{A}})$, then $j$ has no derivation.
+\end{stmt}
+\begin{stmt}[exact consumption]
+In every derivation of $\seq{\Gamma}{\Delta}{\gamma}$, along each branch
+of the additive rules, each hypothesis of $\Delta$ is used exactly once.
+\end{stmt}
+
+\emph{Risks.} Realistic policies quantify over principals and
+resources, so the propositional DILL must be extended to first order or
+grounded over a finite set of principals\tagj. The knowledge part of the
+logic (\textsf{has}, \textsf{knows}, the restriction $\Gamma|_K$) adds
+rules with side conditions, and should be left to a later stage\tagj.
+Consumption across many proofs is outside the logic
+\citep{BowersBauerGargPfenningReiter07}\tagc. The literature is of
+2006--2009, from one group\tagj.
+
+\subsection{The search method for both: Lolli's input/output judgment}
+
+The research run's own synthesis selected Lolli-style search as the
+second candidate. This report places it differently: it is a method of
+search, not an application, and both candidates need it\tagj. Its
+statement,
+\[
+  \seq{\Gamma}{\Delta}{G}\iff\Gamma;\Delta\setminus\cdot\Longrightarrow G,
+\]
+is stated without proof in \citep{CervesatoHodasPfenning96}, so a proof
+in Lean of RM1, then RM2 for $\top$, would be a result in its own
+right\tagj.
+
+\subsection{Not selected}
+
+CLF and Celf: decidable type checking, but the framework needs dependent
+types, a monad and hereditary substitution, a far larger set of rules;
+Celf's forward search is not a decision procedure\tagv. Ceptre is a good
+third candidate once a forward semantics exists: its story worlds are
+DILL sequents and its propositional invariants are decidable\tagj. QWIRE
+is already in Coq and descends from LNL\tagc.
+
+\section{What this report does not cover}
+
+No claim survived about Linear Haskell, Granule, quantitative type
+theory, Rust, Lygon, Forum or planning by multiset rewriting; their
+absence here says only that this run did not examine them. Hodas's
+dissertation was not read, so whether it proves RM1 and RM2 is
+unchecked. Barber and Plotkin's paper on DILL's categorical semantics
+was not fetched. The verification votes were cast on 25 of 120
+extracted claims; the claims marked \tagc\ were checked by one reader
+only.
+
+\section{Sources kept}\label{sec:sources}
+
+Every source cited is kept in \texttt{sources/} beside this report (26
+files; \texttt{fetch-list.tsv} gives each address), with its text in
+\texttt{text/}. The DOIs in the bibliography are those printed in the
+papers or resolved during the run; where neither held, only the address
+is given. The Celf and QWIRE papers came from the Internet Archive,
+because their authors' copies no longer load.
+
+\bibliographystyle{plainnat}
+\bibliography{dill-applications}
+
+\end{document}

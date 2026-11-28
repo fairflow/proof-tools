@@ -1,0 +1,13 @@
+# The fetched papers and their text are kept in the worktree, not pushed
+# (third-party copies); fetch-list.tsv gives each address.
+sources/
+text/
+# LaTeX build files
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*.fls
+*.fdb_latexmk
+build.log
