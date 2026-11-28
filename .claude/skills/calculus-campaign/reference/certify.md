@@ -38,9 +38,15 @@ they happen at the same time there is likely to be less, if some, gain)."
 - So the design of a Run stage starts from the runner and the file of
   facts (§5), and the record says for every result which of the two
   times it has reached.
-- A tactic that runs the producer while a file is elaborated finds and
-  certifies at the same time. It is a convenience inside a proof and
-  has little of the gain; it is never the only route.
+- Finding and certifying at once (the runner's answer checked by the
+  kernel straight away, or a tactic that runs the producer while a file
+  is elaborated) still gains over a search made in the kernel: a found
+  certificate is checked much more quickly than the kernel would search
+  for it. The reviewer, the same day: "there may well be value in
+  combining search with certification. But logically we can and may
+  want to separate them." So both uses are kept, the two are separate
+  steps in the design whichever way they are scheduled, and the two
+  times are measured apart.
 
 ## 1. The six steps, for a calculus
 
