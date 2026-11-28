@@ -121,7 +121,12 @@ Normalisation (standing entry 4) is now stated, as G7 below.
 relations for session-based concurrency*, ESOP 2012, Thm 4.17 (p. 546),
 with `P ⇓` "no infinite reduction path from P" (p. 545), proved there by
 a logical predicate on types. Stated in the source's form, not as `Acc`
-(which is stronger without classical logic). Not read back yet. OPEN,
+(which is stronger without classical logic). Read back cold (19:06
+GMT, given the definitions and the statement without comments): agrees,
+"strong normalisation of well-typed processes", ESOP 2012 Thm 4.17,
+unprompted; it also called the form "a classical formulation (Acc)",
+which it is not (it is the negation of an infinite path, weaker than
+`Acc` without classical logic). OPEN,
 and expected to stay OPEN within this campaign's budget (the plan).
 Screened: `untyped_loop` (`PiDILL/Screen.lean`, PROVED): the untyped
 `x⟨a⟩.0 ∣ !x(z).x⟨z⟩.0` reduces to itself, so the hypothesis of typing
