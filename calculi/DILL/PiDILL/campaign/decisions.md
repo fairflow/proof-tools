@@ -328,6 +328,27 @@ policy).
   next format; not built.
 * **Cost to reverse**: none.
 
+## 2026-11-28 22:05 GMT. A word of the reviewer: G9 now, and the tutorial rewritten
+
+* **The words**: "start G9 now and please update the tutorial to
+  accompany the Lean exercises.  The current tutorial does't mention G8
+  yet; and we should plan to include G9 and write up a fresh
+  introduction to the algorithm and explain at a high level how it is
+  formalised, tested, explored through the explorer tools.  Assume I
+  have little experience of session types and the algorithms which the
+  community is interested in verifying.  Treat me as a 2nd year MSc
+  student delving into the π-calculus, linear logic and session types
+  for the first time."
+* **Decided**: G9 to a fresh agent by brief 2-4: the Two-Buyer protocol
+  (Honda, Yoshida, Carbone, POPL 2008), its source fetched and read
+  first, in πDILL in a tree-shaped binary form with delegation; its
+  statements written and screened before any proof. The tutorial to
+  the agent of brief 1-5 (which wrote the explorer and the first page):
+  a fresh introduction for a reader new to the π-calculus, linear logic
+  and session types; G8 added; a place for G9, filled when G9 lands;
+  the exercises file brought into step with it.
+* **Cost to reverse**: none.
+
 ## Stops
 
 | date | what was asked, and why only the reviewer can answer it | what went on meanwhile | the answer, in the reviewer's words |
