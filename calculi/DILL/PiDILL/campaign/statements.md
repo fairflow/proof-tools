@@ -22,7 +22,7 @@ each statement. Its other remarks:
   may contain atoms, `⊤` or `0`: the route already planned;
 * G3 will need weakening and renaming lemmas for `Typ`.
 
-Status on 2026-11-28: S0, G1a, G1b, G2 PROVED; G2′ REFUTED (proved false); G1c, G3, G4 OPEN.
+Status on 2026-11-28: S0, G1a, G1b, G1c, G2 PROVED; G2′ REFUTED (proved false); G3, G4 OPEN.
 
 The definitions the statements use (`PiDILL/Statements.lean`):
 `isSession` (no atom, `⊤`, `0`), `Typ.cutFree` (no Tcut, no Tcut!),
@@ -62,7 +62,10 @@ is a placeholder: only its names are asked to be distinct. OPEN.
 
 `Completeness`. Read back, agrees. Route: DILL's cut elimination (S8), init at atoms only
 (S11; no atoms, so no init), the subformula property (S12; no `⊤`, `0`),
-then G1b. OPEN.
+then G1b. **PROVED**: `PiDILL.completeness` (`PiDILL/Completeness.lean`),
+by that route; the one new lemma is `inPi_lift` (a cut-free derivation
+with init at atoms only, every formula of which is a subformula of a
+session type, has no init, ⊤R or 0L).
 
 ### G2. Identity
 
