@@ -1,6 +1,6 @@
 # πDILL: the plan
 
-Written 2026-11-28, 16:40 GMT. The target, the place of the files and the
+Written 2026-11-28, by 16:31 GMT (its commit). The target, the place of the files and the
 rules of the project: `decisions.md`, the first entry.
 
 ## The source
@@ -150,7 +150,7 @@ The term calculus needed: processes, `fn`, `≡α`, substitution, `≡`,
 ## Choices of encoding
 
 **What `deriving` gives**, tried in a scratch file (stage 0, step 3),
-16:30 GMT:
+16:26 GMT:
 
 | type | `DecidableEq` | `Repr` | `Lean.ToExpr` | note |
 |---|---|---|---|---|

@@ -22,3 +22,11 @@ decides.
    `reference/adopt.md` §3 on tacit conventions: find them in Q1, and
    decide for each whether it is a side condition of every rule, a rule
    of its own, or a hypothesis of every theorem.
+3. **Times written from estimate** (2026-11-28). The operator wrote
+   four times into the records from its own sense of elapsed time
+   (16:40, 16:45, 16:50), all late by 10 to 20 minutes; a reading of
+   the clock at 16:37 showed it, and they were corrected from the
+   commits' times. The skill says "times from the clock" for the cost
+   log only. Proposed: say it of every time in every record, and that a
+   time not read from the clock is written as a bound from the nearest
+   reading or commit.

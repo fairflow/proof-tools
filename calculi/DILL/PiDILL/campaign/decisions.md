@@ -75,7 +75,7 @@ policy).
   CPT §§1 to 4 for this campaign. A scratch file screened the named
   encoding (`plan.md`, "Choices of encoding").
 
-## 2026-11-28 16:45 GMT. Stage 0: what holds, the axiom policy, the goals
+## 2026-11-28 16:30 GMT. Stage 0: what holds, the axiom policy, the goals
 
 * **Decided**: what holds is the family `Typ` as transcribed (into
   `Type`); every theory file within `[propext, Quot.sound]`; the goals
@@ -88,7 +88,7 @@ policy).
 * **Cost to reverse**: the campaign (what holds, the policy); a stage
   (the goals).
 
-## 2026-11-28 16:45 GMT. Stage 0: named syntax, and the source's tacit conventions made rules
+## 2026-11-28 16:30 GMT. Stage 0: named syntax, and the source's tacit conventions made rules
 
 * **Decided**: names are `Nat`, processes are named as in the source;
   each rule carries the distinctness of its conclusion's names
@@ -102,7 +102,7 @@ policy).
   preserved by renaming, a lemma; the constructor is the prose's own
   rule).
 * **Why**: rule 1 of the skill, the rules as the source states them; the
-  scratch screen of 16:30 (`plan.md`, "Choices of encoding").
+  scratch screen of 16:26 (`plan.md`, "Choices of encoding").
 * **Rests on it**: every Lean file of the campaign.
 * **Cost to reverse**: a stage. Doubt: the binding lemmas of Prove
   (renaming against `≡α`, freshness) are the largest cost this choice

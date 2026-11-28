@@ -14,8 +14,8 @@ Waiting on the reviewer: nothing.
 
 | stage | state | the checks | where |
 |---|---|---|---|
-| 0. Survey | done (16:24 to 16:45 GMT, 2026-11-28) | the encoding screened in scratch (16:30): `deriving` for processes and judgments, a fragment of the family and its erasure to DILL, structural and within the bound | [plan.md](plan.md), [skeleton.md](skeleton.md), [decisions.md](decisions.md) |
-| 1. Adopt | begun | — | — |
+| 0. Survey | done (16:24 to 16:31 GMT, 2026-11-28) | the encoding screened in scratch (16:26): `deriving` for processes and judgments, a fragment of the family and its erasure to DILL, structural and within the bound | [plan.md](plan.md), [skeleton.md](skeleton.md), [decisions.md](decisions.md) |
+| 1. Adopt | steps 1–4 done (16:31 to 16:37 GMT); the second transcription running; steps 5–8 (moves, explorer, tests, exercises) not begun | `#rules`: 18 rules (Fig. 2's 17 and `equiv`); `#slime`: one computed index found and repaired, then none; the source's typings as terms: client, server, their cut, a replicated server with one client | [rule-table.md](rule-table.md), `PiDILL/Proc.lean`, `PiDILL/Typing.lean`, `PiDILL/Erase.lean`, `PiDILL/Source.lean`, `PiDILL/Audit.lean` |
 | 2. Prove | not begun | — | — |
 | 3. Run | not begun | — | — |
 | 4. Explore | not begun | — | — |
@@ -26,4 +26,9 @@ Waiting on the reviewer: nothing.
   each word of the reviewer.
 * [plan.md](plan.md): the five questions, the goals, the encoding.
 * [skeleton.md](skeleton.md): the source's numbered items.
+* [rule-table.md](rule-table.md): each rule beside Fig. 2; the divergences.
 * [cost-log.md](cost-log.md), [method-notes.md](method-notes.md).
+
+## Build
+
+    (cd ~/Lean/Sources/proof-tools/calculi/DILL && lake build PiDILL)

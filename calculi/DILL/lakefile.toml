@@ -15,3 +15,7 @@ globs = ["DILL", "DILL.+"]
 [[lean_exe]]
 name = "dillrun"
 root = "Main"
+
+[[lean_lib]]
+name = "PiDILL"
+globs = ["PiDILL.+"]
