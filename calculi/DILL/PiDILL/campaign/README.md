@@ -8,7 +8,7 @@ the project: [decisions.md](decisions.md), the first entry.
 Operator: the owner session of `calculi/DILL/` (Claude Opus 5.5), under
 the skill `calculus-campaign` at `919342e`.
 
-Waiting on the reviewer: nothing. Closed with [report.md](report.md), 2026-11-28; next, G8 (an algorithmic `≡`) and G9 (a protocol of the literature), at the reviewer's word of 20:40 (`decisions.md`).
+Waiting on the reviewer: nothing. Closed with [report.md](report.md), 2026-11-28; next, G8 (an algorithmic `≡`, stated as `SCongDecider`; with an agent since 20:57 GMT at the reviewer's "start G8 NOW", [brief-2-3.md](brief-2-3.md)) and G9 (a protocol of the literature), at the reviewer's word of 20:40 (`decisions.md`).
 
 ## Status
 
