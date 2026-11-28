@@ -163,6 +163,13 @@ def SCongHolds (s : SCongSpec) : Prop := s.1 ≡ₛ s.2
 Bool` with `sound : check s c = true → SCongHolds s`. -/
 abbrev SCongCertifier : Type := Certify.Certifier SCongSpec SCc SCongHolds
 
+/-- What G8a is measured by besides its type, which a checker that always
+answers `false` inhabits: every true question has a certificate it
+accepts.  (The certificate format is complete, `SCc.complete`; this is
+not the completeness of a producer, which is G8c's `←`.) -/
+def SCongCertifierComplete (K : SCongCertifier) : Prop :=
+  ∀ s : SCongSpec, SCongHolds s → ∃ c : SCc, K.check s c = true
+
 /-- **G8b**, a certifier against `≡`, over a type `R` of refutation
 certificates (invariants of `≡ₛ` on which the two sides differ):
 `sound : check s r = true → ¬ SCongHolds s`.  Expected incomplete unless

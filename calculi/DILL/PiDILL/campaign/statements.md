@@ -239,6 +239,19 @@ data, a constructor for each clause of Def. 2.2 and each renaming axiom
 of `≡α`, at a position. With an untrusted producer that finds them.
 OPEN.
 
+**Measured by, besides the type** (which the checker that always answers
+`false` inhabits; the directing session's reading of 375425e):
+
+* the checker is `SCc.check`: `K.check s c = true ↔ c.check = some s`;
+* `SCongCertifierComplete K` (`Statements.lean`): every true question
+  has a certificate that `K` accepts. From `SCc.complete`; it rules out
+  the trivial checker. It is the completeness of the format, not of a
+  producer: that a producer finds a certificate whenever `P ≡ₛ Q` is
+  G8c's `←`;
+* acceptance tests pinned: the congruences written by hand in
+  `Source.lean` and `SRExamples.lean`, each closed by a certificate;
+  one corrupted certificate refused.
+
 ### G8b. A certifier against `≡`
 
     SCongRefuter R := Certify.Certifier SCongSpec R (fun s => ¬ s.1 ≡ₛ s.2)
@@ -247,6 +260,12 @@ OPEN.
 `≡ₛ` on which the two sides differ (free names, the multiset of guards
 with binders forgotten, counts of restrictions). Expected incomplete:
 what it does not settle is a flag, not a failure. OPEN.
+
+**Measured by, besides the type** (which `R := Empty` inhabits): `R`
+named, with the invariants it compares; a pinned list of the pairs it
+refutes and of the pairs it leaves flagged, so that its incompleteness
+is on record as data (the false rows of brief 2-3's table among them);
+one wrong refutation certificate refused.
 
 ### G8c. `≡` decided
 
