@@ -295,7 +295,7 @@ policy).
   Passed to the agent of brief 2-3 at 21:30.
 * **Cost to reverse**: none.
 
-## 2026-11-28 21:40 GMT. A word of the reviewer: both orders of time
+## 2026-11-28 21:34 GMT. A word of the reviewer: both orders of time
 
 * **The words** (typed in this session): "one point is that it may be
   much quicker to check a found proof or refutation in the Lean kernel
