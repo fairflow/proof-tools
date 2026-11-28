@@ -41,7 +41,7 @@ decides.
    reviewer's word, `decisions.md` 17:03). The skill's Q5 asks whether
    the calculus "has been formalised already, in any prover", and the
    survey searched papers; it did not look in CSlib, nor in the
-   reviewer's own repositories (locus has a π-calculus). Proposed: Q5
+   reviewer's own repositories. Proposed: Q5
    names CSlib (`leanprover/cslib`) and the reviewer's repositories as
    places to look every time, read as source (never built: it needs
    Mathlib), with a table of what each has, and a decision on importing

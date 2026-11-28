@@ -46,58 +46,25 @@ that a bridge later is a map, not a rewrite. One observation for the
 reviewer, who alone decides on contact outside: CSlib's linear logic
 lacks cut elimination, which this repository has for DILL and MALL.
 
-## Locus (`fairflow/locus`, cloned at `~/Lean/locus`)
+## One of the reviewer's own repositories
 
-Read at commit `c38553a`: the heads of `Pi/` and of the drawing
-programs. The π-calculus there is a referent for bigraphs; this campaign
-does not use bigraphs.
+A private repository of the reviewer's, with a π-calculus of its own,
+was looked at, and its managing session was asked what carries over. It
+is not public, so this file says only what the campaign takes from it:
 
-| what | where | taken here |
-|---|---|---|
-| Jensen's π-calculus with replicated input, monadic, with sums: de Bruijn names, shifting and substitution, structural congruence, reduction, free-name lemmas through `SC` and `Red` | `Pi/Calculus.lean` (501 lines) | its rule: "every computed term in a rule's conclusion is a field equation, never an index", the same as `#slime` enforces here (D2). Its free-name lemmas are the analogue of S0 |
-| the bigraph encoding of π, sound and complete for reduction; the converse of congruence soundness, first REFUTED, then repaired by the exchange of two `ν` | `Pi/Enc.lean`, `Sound.lean`, `Iff.lean`, `Converse.lean` | not used; a reference if πDILL processes are ever drawn as bigraphs |
-| pages emitted from Lean, so that the source shown cannot drift from the definition; a **proof-carrying transition table**, each edge holding the proof of its reaction, so a page cannot offer a transition that is not a theorem | `Draw.lean`, `BigraphDraw.lean`, `docs/mobile-processes.html` | **a design for Run and Explore**: a run of a typed process as a table whose edges carry `Red` proofs and, by G3, typings of each state |
-| a layout over the place graph, held to "a child inside its parent" by a theorem | `Bigraph/Layout.lean` | an idea for drawing a typing derivation or a process tree, not yet needed |
-
-**The Locus project manager's answer** (received by 17:05 GMT; locus at
-`origin/main` `70f23e0`, the files cited unchanged since `160e57c`):
-
-* **CSlib was evaluated there already**, at v4.33.0 (`docs/miolingo-logic.md`
-  §10; `HANDOVER.md`), and the reviewer decided on 2026-10-04 "no CSLib"
-  (`docs/logic-statements.md`): Mathlib, and proofs using `by_contra`,
-  `choose`, `Fintype.ofFinite` against the `[propext, Quot.sound]`
-  allow-list; a local layer in the *shape* of CSlib's `LTS`
-  (`Tr : State → Label → State → Prop`) and `IsBisimulation`. The
-  decision here agrees with it.
-* **Laws of `≡`**: locus's `SC` gained the exchange of two `ν`
-  (`resSwap`) after its converse ("one agent ⟹ congruent") was REFUTED
-  without it, by an invariant that every other law keeps
-  (`Pi/Converse.lean`). CPT's `≡` has the exchange (Sνν) and `(νx)0 ≡ 0`
-  (Sν0), which locus's lacks on purpose; this campaign follows CPT. The
-  method carries over: an invariant kept by every law but one is a cheap
-  test of whether a law is missing.
-* **Substitution**: "cells", small substitutions checked by `rfl`
-  before any lemma (`subst_cell₁₂₃`, `Pi/Calculus.lean`), caught a slip
-  there. Wanted here for `Proc.rename` and `Proc.swap` before G3.
-  Printed reducts in the source are to be checked the same way (locus
-  found an erratum in Jensen that way).
-* **Free names**: one general lemma (`fn_subst`, with binders below
-  and above the redex) made `SC.fn_iff`, `Red.fn_sub` short inductions;
-  the analogue here is `fn_typed` of S0 and a lemma for `Red`, needed
-  by G3.
-* **Drawing**: the generic part is `Draw.lean`'s later form, a
-  computable `steps` with two theorems, every listed step is a reduction
-  and every reduction is listed, the page indexing JSON that Lean
-  emitted; and `BigraphDraw.lean`'s chapter machinery (excerpts cut from
-  source by declaration name and checked, numbered figures and
-  citations checked, a failed check writes nothing). For πDILL: a
-  computable one-step function on processes with `Red P Q ↔ Q ∈ steps P`
-  (up to `≡`), typings carried by G3, and a JSON dump; the notation
-  printed from the Lean term, never typed. Every figure there is a
-  bigraph (`Bg.describe`); **nothing in locus draws a typing derivation**.
-
-Links, pinned to that commit:
-[Pi/Calculus.lean](https://github.com/fairflow/locus/blob/70f23e0/Pi/Calculus.lean),
-[Pi/Converse.lean](https://github.com/fairflow/locus/blob/70f23e0/Pi/Converse.lean),
-[Draw.lean](https://github.com/fairflow/locus/blob/70f23e0/Draw.lean),
-[BigraphDraw.lean](https://github.com/fairflow/locus/blob/70f23e0/BigraphDraw.lean).
+* an earlier evaluation of CSlib there reached the decision taken here:
+  no import, and a local layer in the shape of CSlib's `LTS` and
+  bisimulation;
+* every computed term in a rule's conclusion is an equation, never an
+  index (as `#slime` enforces here, D2);
+* to test whether a law of `≡` is missing, look for an invariant that
+  every other law keeps;
+* small substitutions checked by `rfl` before any lemma about
+  substitution; printed reducts in the source checked the same way;
+* one general free-name lemma, from which the lemmas for `≡` and for
+  reduction are short inductions;
+* for Run and Explore: a computable one-step function with two
+  theorems, every listed step is a reduction and every reduction is
+  listed, and a page that only shows what Lean emitted, the notation
+  printed from the Lean term and never typed. Drawing a typing
+  derivation would be new work.

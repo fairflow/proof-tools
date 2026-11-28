@@ -125,8 +125,8 @@ policy).
 * **What it is**: a command; and a correction to the method (CSlib to be
   checked before every campaign: method note 5).
 * **What it changes**: nothing built. The check is `related-lean.md`;
-  CSlib was read as source only and not built. The Locus project manager
-  session was asked about `Pi/` and the drawing tools.
+  CSlib was read as source only and not built. The managing session of
+  the reviewer's repository was asked what carries over.
 
 ## 2026-11-28 17:03 GMT. Stage 0, again: CSlib is not imported
 

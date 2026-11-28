@@ -28,7 +28,7 @@ Waiting on the reviewer: nothing.
 * [skeleton.md](skeleton.md): the source's numbered items.
 * [rule-table.md](rule-table.md): each rule beside Fig. 2; the divergences.
 * [statements.md](statements.md): every statement, PROVED, REFUTED or OPEN.
-* [related-lean.md](related-lean.md): CSlib and locus, what each has, and why CSlib is not imported.
+* [related-lean.md](related-lean.md): CSlib, and one of the reviewer's own repositories: what each has, and why CSlib is not imported.
 * [cost-log.md](cost-log.md), [method-notes.md](method-notes.md).
 
 ## Build
