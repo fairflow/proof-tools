@@ -295,6 +295,22 @@ policy).
   Passed to the agent of brief 2-3 at 21:30.
 * **Cost to reverse**: none.
 
+## 2026-11-28 21:40 GMT. A word of the reviewer: both orders of time
+
+* **The words** (typed in this session): "one point is that it may be
+  much quicker to check a found proof or refutation in the Lean kernel
+  than to search via the kernel first; so there may well be value in
+  combining search with certification.  But logically we can and may
+  want to separate them.  So take this into account but no reverse
+  ferrets please."
+* **What it changes**: nothing in the order decided at 21:30. Both
+  uses stand: finding now and certifying later (the runner, the fact
+  file in chunks), and finding then certifying at once (the tactic
+  `scong`, or the runner certifying as it goes), which is still far
+  quicker than a search in the kernel. The measurements of the two
+  times, taken apart, show what combining them costs.
+* **Cost to reverse**: none.
+
 ## Stops
 
 | date | what was asked, and why only the reviewer can answer it | what went on meanwhile | the answer, in the reviewer's words |
