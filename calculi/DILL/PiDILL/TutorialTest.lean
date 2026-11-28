@@ -17,6 +17,7 @@ import PiDILL.TypedRun
 import PiDILL.Progress
 import PiDILL.CongDecide
 import PiDILL.SCTactic
+import PiDILL.TwoBuyerTest
 
 namespace PiDILL.TutorialTest
 
@@ -366,6 +367,67 @@ example : reducts incompleteWitness = [] := by decide +kernel
 /-- Every process of the run is typed, at the system's judgment (G3). -/
 example : ∀ Q ∈ run 10 sysP, Nonempty (Typ ([] ⨾ [] ⊢ Q ∷ j ⦂ 𝟏)) :=
   typedRun ⟨famOfDer system⟩ 10
+
+/-! ## 20. The Two-Buyer protocol (G9)
+
+The parties and the runs, printed with the protocol's names by
+`TwoBuyerTest.procText` (`s` is Seller's channel `sl`). -/
+
+/-- info: s(t2).(νq1)s⟨q1⟩.(νr1)s⟨r1⟩.s.case(s(a2).(νd1)s⟨d1⟩.0, 0) -/
+#guard_msgs in
+#eval IO.println (TwoBuyerTest.procText TwoBuyer.Seller)
+
+/-- info: (νt1)b1⟨t1⟩.b1(q2).b1.inl; 0 -/
+#guard_msgs in
+#eval IO.println (TwoBuyerTest.procText (TwoBuyer.Buyer1 true))
+
+/-- info: b2(r2).b2.case(b2.inl; (νa1)b2⟨a1⟩.b2(d2).0, b2.inr; 0) -/
+#guard_msgs in
+#eval IO.println (TwoBuyerTest.procText TwoBuyer.Buyer2)
+
+/--
+info: b1(t1).(νt2)s⟨t2⟩.s(q1).(νq2)b1⟨q2⟩.s(r1).(νr2)b2⟨r2⟩.b1.case(b2.inl; b2.case(s.inl; b2(a1).(νa2)s⟨a2⟩.s(d1).(νd2)b2⟨d2⟩.0, s.inr; 0), b2.inr; b2.case(s.inl; b2(a1).(νa2)s⟨a2⟩.s(d1).(νd2)b2⟨d2⟩.0, s.inr; 0))
+-/
+#guard_msgs in
+#eval IO.println (TwoBuyerTest.procText TwoBuyer.Medium)
+
+-- the runs: 14 reductions in the accept branch, 10 in the quit branch
+/-- info: (15, 11) -/
+#guard_msgs in
+#eval ((run 20 (TwoBuyer.system true)).length, (run 20 (TwoBuyer.system false)).length)
+
+-- the last three processes of the quit branch: Buyer2's `quit` (`b2.inr`)
+-- passed on to Seller by the medium (`s.inr`), then nothing
+/--
+info: (νs)(νb2)(νb1)(νt1)(νt2)(νq1)(νq2)(νr1)(νr2)(b2.case(s.inl; b2(a1).(νa2)s⟨a2⟩.s(d1).(νd2)b2⟨d2⟩.0, s.inr; 0) ∣ (b2.inr; 0 ∣ (s.case(s(a2).(νd1)s⟨d1⟩.0, 0) ∣ 0)))
+(νs)(νb2)(νb1)(νt1)(νt2)(νq1)(νq2)(νr1)(νr2)(0 ∣ (s.inr; 0 ∣ (s.case(s(a2).(νd1)s⟨d1⟩.0, 0) ∣ 0)))
+(νs)(νb2)(νb1)(νt1)(νt2)(νq1)(νq2)(νr1)(νr2)(0 ∣ (0 ∣ 0))
+-/
+#guard_msgs in
+#eval IO.println ("\n".intercalate (((run 20 (TwoBuyer.system false)).drop 8).map TwoBuyerTest.procText))
+
+-- the cyclic system, peer to peer, in the quit branch: it runs
+/--
+info: (νs1)(νs2)(νbb)(s1(t1).(νq1)s1⟨q1⟩.(νr1)s2⟨r1⟩.s2.case(s2(a1).(νd1)s2⟨d1⟩.0, 0) ∣ ((νt1)s1⟨t1⟩.s1(q1).bb.inr; 0 ∣ s2(r1).bb.case(s2.inl; (νa1)s2⟨a1⟩.s2(d1).0, s2.inr; 0)))
+(νs1)(νs2)(νbb)(νt1)(s1(q1).bb.inr; 0 ∣ ((νq1)s1⟨q1⟩.(νr1)s2⟨r1⟩.s2.case(s2(a1).(νd1)s2⟨d1⟩.0, 0) ∣ (s2(r1).bb.case(s2.inl; (νa1)s2⟨a1⟩.s2(d1).0, s2.inr; 0) ∣ 0)))
+(νs1)(νs2)(νbb)(νt1)(νq1)((νr1)s2⟨r1⟩.s2.case(s2(a1).(νd1)s2⟨d1⟩.0, 0) ∣ (bb.inr; 0 ∣ (s2(r1).bb.case(s2.inl; (νa1)s2⟨a1⟩.s2(d1).0, s2.inr; 0) ∣ 0)))
+(νs1)(νs2)(νbb)(νt1)(νq1)(νr1)(s2.case(s2(a1).(νd1)s2⟨d1⟩.0, 0) ∣ (bb.case(s2.inl; (νa1)s2⟨a1⟩.s2(d1).0, s2.inr; 0) ∣ (bb.inr; 0 ∣ 0)))
+(νs1)(νs2)(νbb)(νt1)(νq1)(νr1)(0 ∣ (s2.inr; 0 ∣ (s2.case(s2(a1).(νd1)s2⟨d1⟩.0, 0) ∣ 0)))
+(νs1)(νs2)(νbb)(νt1)(νq1)(νr1)(0 ∣ (0 ∣ 0))
+-/
+#guard_msgs in
+#eval IO.println (TwoBuyerTest.runText (TwoBuyer.cyclicSystem false))
+
+-- the exercise of `Play/TwoBuyer.lean`: Buyer2, after its first move
+/--
+info: pimove: at goal 0, 1 move applies; no move is made. Try these:
+  [apply] pimove lolliR 𝟏 (((𝟏 ⊗ (𝟏 ⊸ 𝟏)) ⊕ 𝟏) & ((𝟏 ⊗ (𝟏 ⊸ 𝟏)) ⊕ 𝟏))
+-/
+#guard_msgs in
+example : Att S true ([] ⨾ [] ⊢ TwoBuyer.Buyer2 ∷ TwoBuyer.b2 ⦂ TwoBuyer.Buyer2T) := by
+  pimove equiv (TwoBuyer.tb_rules TwoBuyer.Buyer2) (TwoBuyer.tb_cert TwoBuyer.Buyer2)
+  pimove
+  all_goals leave_open
 
 /-! ## 21. Exercise B5: `QClntBody` (CPT p. 12) -/
 

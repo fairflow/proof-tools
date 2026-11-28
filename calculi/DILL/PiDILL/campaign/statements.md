@@ -362,8 +362,8 @@ proof, in a commit of their own:
 
 | statement | name | status |
 |---|---|---|
-| every process of each run but the last is live, so deadlock freedom applies to the protocol's own states | `TwoBuyerRunLive` | OPEN |
-| the last process of each run has no reduction at all, not only none that `reducts` lists | `TwoBuyerEndStuck` | OPEN |
+| every process of each run but the last is live, so deadlock freedom applies to the protocol's own states | `TwoBuyerRunLive`, `tb_runLive` (`TwoBuyerLive.lean`); with it `tb_runReduces`: each reduces, by G4 | PROVED (by the operator, after the statement's own commit `1e0917f`) |
+| the last process of each run has no reduction at all, not only none that `reducts` lists | `TwoBuyerEndStuck`, `tb_endStuck` (`TwoBuyerLive.lean`): `≡ 0`, and `0` has no τ-transition (Prop. 2.5, `red_trans`; `Trans.nil_inv`) | PROVED |
 
 "Session fidelity" as proved is: every reduct of the closed system is
 typed at `z:1`. That each party's session is still described by its

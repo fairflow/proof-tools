@@ -14,6 +14,8 @@ import PiDILL.TypedRun
 import PiDILL.CongDecide
 import PiDILL.SCCertifier
 import PiDILL.SCTactic
+import PiDILL.TwoBuyerProofs
+import PiDILL.TwoBuyerLive
 import ProofTools.Audit.Statement
 
 open PiDILL
@@ -182,6 +184,97 @@ PROVED · axioms: Quot.sound, propext
 -/
 #guard_msgs in #statement PiDILL.SCc.complete
 
+/--
+info: theorem PiDILL.TwoBuyer.tb_partiesTyped : TwoBuyer.PartiesTyped
+  where PiDILL.TwoBuyer.PartiesTyped :=
+    Nonempty (Typ ([] ⨾ [] ⊢ TwoBuyer.Seller ∷ TwoBuyer.sl ⦂ TwoBuyer.SellerT)) ∧
+      (∀ (half : Bool), Nonempty (Typ ([] ⨾ [] ⊢ TwoBuyer.Buyer1 half ∷ TwoBuyer.b1 ⦂ TwoBuyer.Buyer1T))) ∧
+        Nonempty (Typ ([] ⨾ [] ⊢ TwoBuyer.Buyer2 ∷ TwoBuyer.b2 ⦂ TwoBuyer.Buyer2T)) ∧ Nonempty (Typ TwoBuyer.MediumJ)
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.TwoBuyer.tb_partiesTyped
+
+/--
+info: theorem PiDILL.TwoBuyer.tb_typed : TwoBuyer.TwoBuyerTyped
+  where PiDILL.TwoBuyer.TwoBuyerTyped :=
+    ∀ (half : Bool), Nonempty (Typ ([] ⨾ [] ⊢ TwoBuyer.system half ∷ TwoBuyer.z ⦂ DILL.Form.one))
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.TwoBuyer.tb_typed
+
+/--
+info: theorem PiDILL.TwoBuyer.tb_fidelity : TwoBuyer.TwoBuyerFidelity
+  where PiDILL.TwoBuyer.TwoBuyerFidelity :=
+    ∀ (half : Bool) (Q : Proc),
+      TwoBuyer.tb_Reds (TwoBuyer.system half) Q → Nonempty (Typ ([] ⨾ [] ⊢ Q ∷ TwoBuyer.z ⦂ DILL.Form.one))
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.TwoBuyer.tb_fidelity
+
+/--
+info: theorem PiDILL.TwoBuyer.tb_deadlockFree : TwoBuyer.TwoBuyerDeadlockFree
+  where PiDILL.TwoBuyer.TwoBuyerDeadlockFree :=
+    ∀ (half : Bool) (Q : Proc), TwoBuyer.tb_Reds (TwoBuyer.system half) Q → Live Q → ∃ (R : Proc), Q ⟶ R
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.TwoBuyer.tb_deadlockFree
+
+/--
+info: theorem PiDILL.TwoBuyer.tb_runLive : TwoBuyer.TwoBuyerRunLive
+  where PiDILL.TwoBuyer.TwoBuyerRunLive :=
+    ∀ (half : Bool) (Q : Proc), Q ∈ (run 20 (TwoBuyer.system half)).dropLast → Live Q
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.TwoBuyer.tb_runLive
+
+/--
+info: theorem PiDILL.TwoBuyer.tb_endStuck : TwoBuyer.TwoBuyerEndStuck
+  where PiDILL.TwoBuyer.TwoBuyerEndStuck :=
+    ∀ (half : Bool), ∃ (P : Proc), TwoBuyer.tb_final half = some P ∧ ¬∃ (R : Proc), P ⟶ R
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.TwoBuyer.tb_endStuck
+
+/--
+info: theorem PiDILL.TwoBuyer.tb_acceptRun : TwoBuyer.TwoBuyerAcceptRun
+  where PiDILL.TwoBuyer.TwoBuyerAcceptRun :=
+    (run 20 (TwoBuyer.system true)).length = 15 ∧
+      ∃ (P : Proc),
+        ∃ (ns : List Name),
+          TwoBuyer.tb_final true = some P ∧
+            reducts P = [] ∧ sf P = some (ns, []) ∧ ∀ (n : Name), n ∈ TwoBuyer.tb_okNames → n ∈ ns
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.TwoBuyer.tb_acceptRun
+
+/--
+info: theorem PiDILL.TwoBuyer.tb_quitRun : TwoBuyer.TwoBuyerQuitRun
+  where PiDILL.TwoBuyer.TwoBuyerQuitRun :=
+    (run 20 (TwoBuyer.system false)).length = 11 ∧
+      ∃ (P : Proc),
+        ∃ (ns : List Name),
+          TwoBuyer.tb_final false = some P ∧
+            reducts P = [] ∧ sf P = some (ns, []) ∧ ∀ (n : Name), n ∈ TwoBuyer.tb_okNames → ¬n ∈ ns
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.TwoBuyer.tb_quitRun
+
+/--
+info: theorem PiDILL.TwoBuyer.tb_flat : TwoBuyer.TwoBuyerFlat
+  where PiDILL.TwoBuyer.TwoBuyerFlat :=
+    ∀ (half : Bool), TwoBuyer.system half ≡ₛ TwoBuyer.systemFlat half
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.TwoBuyer.tb_flat
+
+/--
+info: theorem PiDILL.TwoBuyer.tb_sharesDiffer : TwoBuyer.TwoBuyerSharesDiffer
+  where PiDILL.TwoBuyer.TwoBuyerSharesDiffer :=
+    ¬TwoBuyer.system true ≡ₛ TwoBuyer.system false
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.TwoBuyer.tb_sharesDiffer
+
 #guard_msgs (drop info) in #statement_location PiDILL.SCong
 #guard_msgs (drop info) in #statement_location PiDILL.PJ
 #guard_msgs (drop info) in #statement_location PiDILL.Typ
@@ -196,3 +289,5 @@ PROVED · axioms: Quot.sound, propext
 #guard_msgs (drop info) in #statement_location PiDILL.SCc
 #guard_msgs (drop info) in #statement_location PiDILL.SCc.check
 #guard_msgs (drop info) in #statement_location PiDILL.famOfDer
+#guard_msgs (drop info) in #statement_location PiDILL.TwoBuyer.cyclicSystem
+#guard_msgs (drop info) in #statement_location PiDILL.TwoBuyer.TwoBuyerCyclicUntypable
