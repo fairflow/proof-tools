@@ -4,7 +4,9 @@ entered in `campaign/statements.md`, displayed, screened and read back
 before it is proved.  Theory file: it ends with its bound on axioms.
 -/
 import PiDILL.Erase
+import PiDILL.Cong
 import DILL.Semantics
+import LeanCertify.Certifier
 
 namespace PiDILL
 
@@ -141,7 +143,34 @@ def Termination : Prop :=
   ∀ j : PJ, Nonempty (Typ j) →
     ¬ ∃ f : Nat → Proc, f 0 = j.proc ∧ ∀ n, f n ⟶ f (n + 1)
 
-/-- **G8**, structural congruence decided (the reviewer's word, 2026-11-28
+/-! ### G8 in the shape of lean-certify (the reviewer's word, 21:00 GMT)
+
+A question is a pair of processes; what a certificate establishes is
+that they are structurally congruent.  The certificates for it are `SCc`
+terms (`PiDILL/Cong.lean`): a proof of `P ≡ₛ Q` written out as data,
+one constructor for each clause of CPT Def. 2.2 and each renaming axiom
+of `≡α`, applied at a position; `SCc.check` computes the pair a
+certificate proves.  An untrusted producer finds them; only the
+checker's soundness is trusted. -/
+
+/-- A question: are the two processes structurally congruent? -/
+abbrev SCongSpec : Type := Proc × Proc
+
+/-- What a certificate for a question establishes. -/
+def SCongHolds (s : SCongSpec) : Prop := s.1 ≡ₛ s.2
+
+/-- **G8a**, the certifier for `≡`: a Boolean `check : SCongSpec → SCc →
+Bool` with `sound : check s c = true → SCongHolds s`. -/
+abbrev SCongCertifier : Type := Certify.Certifier SCongSpec SCc SCongHolds
+
+/-- **G8b**, a certifier against `≡`, over a type `R` of refutation
+certificates (invariants of `≡ₛ` on which the two sides differ):
+`sound : check s r = true → ¬ SCongHolds s`.  Expected incomplete unless
+`R` is the normal form itself: what it does not settle is a flag. -/
+abbrev SCongRefuter (R : Type) : Type :=
+  Certify.Certifier SCongSpec R (fun s => ¬ SCongHolds s)
+
+/-- **G8c**, structural congruence decided (the reviewer's word, 2026-11-28
 20:40): a function on pairs of processes that answers `true` exactly when
 they are structurally congruent (CPT Def. 2.2, with `≡α`).  Data: the
 function is to run in the kernel (`decide +kernel` on instances). -/

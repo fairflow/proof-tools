@@ -219,3 +219,38 @@ T!L case needs `rename_cancel` and S0.
 `SCc.check_sound`, `SCc.complete`. **PROVED**. All within
 `[propext, Quot.sound]` (`#axioms_within_file`; built again by the
 operator, 19:25 GMT on 2026-11-28).
+
+## G8: structural congruence, algorithmic (the reviewer's words of 20:40 and 21:00)
+
+In the shape of lean-certify (the reviewer, 21:00: "fold the ≡ into a
+lean-certify campaign so proofs can run much more quickly and their
+outputs could be batched to a certification process"). Stated in
+`PiDILL/Statements.lean`; screened by the table of brief 2-3.
+
+    SCongSpec  := Proc × Proc          SCongHolds s := s.1 ≡ₛ s.2
+
+### G8a. A certifier for `≡`
+
+    SCongCertifier := Certify.Certifier SCongSpec SCc SCongHolds
+      -- check : SCongSpec → SCc → Bool,  sound : check s c = true → s.1 ≡ₛ s.2
+
+Certificates: `SCc` terms (`PiDILL/Cong.lean`), a proof of `≡ₛ` as
+data, a constructor for each clause of Def. 2.2 and each renaming axiom
+of `≡α`, at a position. With an untrusted producer that finds them.
+OPEN.
+
+### G8b. A certifier against `≡`
+
+    SCongRefuter R := Certify.Certifier SCongSpec R (fun s => ¬ s.1 ≡ₛ s.2)
+
+`R`, the refutation certificates, of the agent's design: invariants of
+`≡ₛ` on which the two sides differ (free names, the multiset of guards
+with binders forgotten, counts of restrictions). Expected incomplete:
+what it does not settle is a flag, not a failure. OPEN.
+
+### G8c. `≡` decided
+
+    SCongDecider := { f : Proc → Proc → Bool // ∀ P Q, f P Q = true ↔ P ≡ₛ Q }
+
+The complete half: the normal form's invariance under every clause of
+`≡ₛ`. With it, G8b can be made complete. OPEN.
