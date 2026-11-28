@@ -59,7 +59,7 @@ does not use bigraphs.
 | pages emitted from Lean, so that the source shown cannot drift from the definition; a **proof-carrying transition table**, each edge holding the proof of its reaction, so a page cannot offer a transition that is not a theorem | `Draw.lean`, `BigraphDraw.lean`, `docs/mobile-processes.html` | **a design for Run and Explore**: a run of a typed process as a table whose edges carry `Red` proofs and, by G3, typings of each state |
 | a layout over the place graph, held to "a child inside its parent" by a theorem | `Bigraph/Layout.lean` | an idea for drawing a typing derivation or a process tree, not yet needed |
 
-**The Locus project manager's answer** (received 17:06 GMT; locus at
+**The Locus project manager's answer** (received by 17:05 GMT; locus at
 `origin/main` `70f23e0`, the files cited unchanged since `160e57c`):
 
 * **CSlib was evaluated there already**, at v4.33.0 (`docs/miolingo-logic.md`
