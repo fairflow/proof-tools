@@ -22,7 +22,7 @@ each statement. Its other remarks:
   may contain atoms, `⊤` or `0`: the route already planned;
 * G3 will need weakening and renaming lemmas for `Typ`.
 
-Status on 2026-11-28, 16:42 GMT: G1a PROVED; the rest OPEN. S0, G2′, G2 and G1b are with an agent (`brief-2-1.md`).
+Status on 2026-11-28: S0, G1a, G1b, G2 PROVED; G2′ REFUTED (proved false); G1c, G3, G4 OPEN.
 
 The definitions the statements use (`PiDILL/Statements.lean`):
 `isSession` (no atom, `⊤`, `0`), `Typ.cutFree` (no Tcut, no Tcut!),
@@ -33,7 +33,7 @@ The definitions the statements use (`PiDILL/Statements.lean`):
 
     ∀ j : PJ, Typ j → ∀ n ∈ j.proc.fn, n ∈ j.names
 
-`FnDeclared`. Read back, agrees ("looks true"). No item of the source: the second transcription found
+`FnDeclared`. **PROVED**: `PiDILL.fnDeclared` (`PiDILL/Basic.lean`), from the stronger invariant `fn_typed`: a free name of a typed process is its channel, an unrestricted name, or a linear name of a type other than `1`. Read back, agrees ("looks true"). No item of the source: the second transcription found
 that T1L and T!R rely on it and the source states it nowhere. OPEN.
 Screened: on the source's typings `client`, `system`, `sharedOne` the
 free names (`[0, 0, 0]`, `[]`, `[]`) are among the declared ones.
@@ -52,7 +52,7 @@ within `[propext, Quot.sound]`.
       (d : Fam true (tys Γ ⨾ tys Δ ⟹ C)) → d.inPi = true →
       (P : Proc) × { t : Typ (Γ ⨾ Δ ⊢ P ∷ z ⦂ C) // t.erase = d }
 
-`Extraction`. Read back, agrees: erasure onto the derivations with no init, ⊤R, 0L. CPT Fig. 3. The process in the judgment of the hypothesis
+`Extraction`. **PROVED**: `PiDILL.extraction` (`PiDILL/Identity.lean`), by structural recursion on the DILL derivation; the kernel computes it (`decide +kernel` on instances with ⊗, cut, !, copy, ⊸). Read back, agrees: erasure onto the derivations with no init, ⊤R, 0L. CPT Fig. 3. The process in the judgment of the hypothesis
 is a placeholder: only its names are asked to be distinct. OPEN.
 
 ### G1c. Completeness for session types
@@ -70,7 +70,7 @@ then G1b. OPEN.
       (Γ ⨾ [(x, A)] ⊢ 0 ∷ y ⦂ A).names.Nodup →
       (P : Proc) × { t : Typ (Γ ⨾ [(x, A)] ⊢ P ∷ y ⦂ A) // t.cutFree ∧ ∀ n ∈ P.fn, n = x ∨ n = y }
 
-`Identity`. Read back, agrees. CPT Prop. 3.1, at any `Γ` (the source has `Γ = ·`; G1b's
+`Identity`. **PROVED**: `PiDILL.identity` (`PiDILL/Identity.lean`), by recursion on the type, fresh names above the judgment's largest; the kernel computes it. Read back, agrees. CPT Prop. 3.1, at any `Γ` (the source has `Γ = ·`; G1b's
 route needs it at any `Γ`). The source says the process contains
 *exactly* the free names `x, y`; this statement says *among*, because:
 
@@ -81,7 +81,7 @@ route needs it at any `Γ`). The source says the process contains
 `IdentityExactAtOne`. Screened by hand: the only rules that consume
 `x:1` and provide `y:1` are T1L and T1R, which put neither name into the
 process, and `≡` keeps the free names; so every such `P` has no free
-name. To be proved false (by S0's kind of induction). Not yet proved.
+name. **REFUTED**: `PiDILL.not_identityExactAtOne`, at `x = 0`, `y = 1`, by `fn_typed`.
 Read back: the reader found it false at every `x ≠ y`, unprompted, by two
 lemmas: a channel of type `1`, provided or used, never occurs free in a
 typed process.

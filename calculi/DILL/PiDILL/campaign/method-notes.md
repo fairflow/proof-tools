@@ -30,3 +30,10 @@ decides.
    log only. Proposed: say it of every time in every record, and that a
    time not read from the clock is written as a bound from the nearest
    reading or commit.
+4. **A proof term with `And` matched in data** (2026-11-28, from the
+   agent of brief 2-1). A construction on `Typ` that matched on an `And`
+   proof coming from a tactic computed in the interpreter and was stuck
+   in the kernel (an `And.rec` it could not reduce); projections (`h.1`,
+   `h.2`) fixed it. Proposed: a line in `reference/certify.md` beside the
+   note on well-founded recursion: a function the kernel must run takes
+   the parts of a conjunction by projection, not by pattern matching.
