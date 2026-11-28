@@ -8,7 +8,7 @@ the project: [decisions.md](decisions.md), the first entry.
 Operator: the owner session of `calculi/DILL/` (Claude Opus 5.5), under
 the skill `calculus-campaign` at `919342e`.
 
-Waiting on the reviewer: nothing. Closed with [report.md](report.md), 2026-11-28; then G8 (an algorithmic `≡`, at the reviewer's "start G8 NOW", [brief-2-3.md](brief-2-3.md)): G8a, G8b, G8c PROVED by 21:42 GMT, with the compiled runner `pidillcong` and a file of 17 facts checked in chunks; G9 (the Two-Buyer protocol) with an agent since 22:06 GMT ([brief-2-4.md](brief-2-4.md)), and the tutorial being rewritten for a reader new to the subject; next and G9 (a protocol of the literature), at the reviewer's word of 20:40 (`decisions.md`).
+Waiting on the reviewer: nothing. Closed with [report.md](report.md), 2026-11-28; then G8 (an algorithmic `≡`, at the reviewer's "start G8 NOW", [brief-2-3.md](brief-2-3.md)): G8a, G8b, G8c PROVED by 21:42 GMT, with the compiled runner `pidillcong` and a file of 17 facts checked in chunks; G9 (the Two-Buyer protocol) with an agent since 22:06 GMT ([brief-2-4.md](brief-2-4.md)), and the tutorial rewritten for a reader new to the subject (22:15 GMT, 16 pins hold; its section on G9 kept for when G9 lands); next and G9 (a protocol of the literature), at the reviewer's word of 20:40 (`decisions.md`).
 
 ## Status
 

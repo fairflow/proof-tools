@@ -2,7 +2,8 @@
 Every output that `PiDILL/tutorial.md` quotes, and the solution of the
 exercise it leaves to the reader, checked.  The sections are the page's.
 Every message and every value was pasted from Lean's output after reading
-it.
+it.  The solutions of the graded exercises of `Play/PiDILL.lean` are in
+section 21.
 
 Code, not theory.  Names are the letters of `PiDILL.Letters`; the names
 of the source are `s = a`, `tea = b`, `cc = c`, `r = d`, `pn = e`,
@@ -12,12 +13,70 @@ import PiDILL.Tactic
 import PiDILL.Source
 import PiDILL.Run
 import PiDILL.Results
+import PiDILL.TypedRun
+import PiDILL.Progress
+import PiDILL.CongDecide
+import PiDILL.SCTactic
 
 namespace PiDILL.TutorialTest
 
 open ProofTools ProofTools.Explore DILL PiDILL PiDILL.Letters
 
-/-! ## 1. The judgment -/
+/-! ## 1. The π-calculus: one reduction -/
+
+/-- `a⟨b⟩.0 ∣ a(c).c⟨d⟩.0`: send `b` on `a`, and a receiver that then
+sends on what it received. -/
+def piEx : Proc := .out a b .nil ∣ .inp a c (.out c d .nil)
+
+/-- info: a⟨b⟩.0 ∣ a(c).c⟨d⟩.0 -/
+#guard_msgs in
+#eval IO.println (procStr piEx false)
+
+/-- info: 0 ∣ (b⟨d⟩.0 ∣ 0) -/
+#guard_msgs in
+#eval IO.println ("\n".intercalate ((reducts piEx).map (procStr · false)))
+
+example : piEx ⟶ (.nil ∣ (.out b d .nil ∣ .nil)) := reducts_sound (by decide +kernel)
+
+/-! ## 5. Structural congruence, matching up to renaming -/
+
+-- `(νb)a⟨b⟩.0` and `(νc)a⟨c⟩.0` differ only in the name of a binder
+/-- info: true -/
+#guard_msgs in
+#eval scongB (.nu b (.out a b .nil)) (.nu c (.out a c .nil))
+
+-- `a(b).b⟨b⟩.0` and `a(b).a⟨b⟩.0` do not: the subject is bound in one only
+/-- info: false -/
+#guard_msgs in
+#eval scongB (.inp a b (.out b b .nil)) (.inp a b (.out a b .nil))
+
+/-! ## 9. Deciding `≡`: the decider, a certificate, the tactic -/
+
+/-- Scope extrusion and commutation: `(νb)(a⟨b⟩.0 ∣ c(d).0) ≡ c(d).0 ∣ (νe)a⟨e⟩.0`. -/
+def extrL : Proc := .nu b (.out a b .nil ∣ .inp c d .nil)
+def extrR : Proc := .inp c d .nil ∣ .nu e (.out a e .nil)
+
+/-- info: true -/
+#guard_msgs in
+#eval scongB extrL extrR
+
+-- by the proved decider, run in the kernel
+example : extrL ≡ₛ extrR := by decide +kernel
+
+-- by the tactic: the compiled producer finds a certificate, the kernel checks it
+example : extrL ≡ₛ extrR := by scong
+
+-- the client's `≡` of section 14, found rather than written
+example : Source.BClntBodyRules ≡ₛ Source.BClntBody := by scong
+
+-- not congruent: the decider in the kernel proves the negation
+example : ¬ (Proc.inp a b (.out b b .nil) ≡ₛ .inp a b (.out a b .nil)) := by decide +kernel
+
+/-- error: scong: not structurally congruent, the producer refutes it: PiDILL.SCr.nf -/
+#guard_msgs in
+example : (Proc.inp a b (.out b b .nil)) ≡ₛ .inp a b (.out a b .nil) := by scong
+
+/-! ## 11. The judgment, in Lean -/
 
 /-- The client's judgment of CPT p. 9, as the tactic shows it. -/
 def clientJ : PJ := [] ⨾ [(a, Source.ServerProto)] ⊢ Source.BClntBody ∷ j ⦂ 𝟏
@@ -33,7 +92,7 @@ def serverJ : PJ := [] ⨾ [] ⊢ Source.SrvBody ∷ a ⦂ Source.ServerProto
 #guard_msgs in
 #eval IO.println (judgStr serverJ)
 
-/-! ## 3. The server, a move at a time -/
+/-! ## 13. The server, a move at a time -/
 
 /--
 info: pimove: at goal 0, 1 move applies; no move is made. Try these:
@@ -93,7 +152,7 @@ info: ·; · ⊢ a(e).a(f).(νg)a⟨g⟩.0 :: a:1 ⊸ (1 ⊸ (1 ⊗ 1))   by T�
 #guard_msgs in
 #eval IO.println server.render
 
-/-! ## 4. The client, and its first refusal -/
+/-! ## 14. The client, and its first refusal -/
 
 /--
 error: the move does not apply to goal 0: T⊸L: the process is not (νy)x⟨y⟩.(P ∣ Q) on the move's name x
@@ -145,7 +204,7 @@ info: ·; a:1 ⊸ (1 ⊸ (1 ⊗ 1)) ⊢ (νb)a⟨b⟩.(νc)a⟨c⟩.a(d).0 :: j:
 #guard_msgs in
 #eval IO.println client.render
 
-/-! ## 5. Certificates of `≡` -/
+/-! ## 15. Certificates of `≡` -/
 
 /-- What a certificate proves, in the source's notation. -/
 def proves (c : SCc) : String :=
@@ -169,7 +228,7 @@ def proves (c : SCc) : String :=
 example : rcCert.check = some (.nu g (.out a g (.nil ∣ .nil)), .nu g (.out a g .nil)) := by
   decide +kernel
 
-/-! ## 6. Refusals -/
+/-! ## 16. Refusals -/
 
 /-- error: pimove: no move applies at goal 0 -/
 #guard_msgs in
@@ -193,7 +252,7 @@ example : Att S true ([] ⨾ [(e, 𝟏)] ⊢ .nu e (.out a e (.nil ∣ .nil)) �
 example : Att S true ([(a, 𝟏)] ⨾ [] ⊢ .nil ∷ a ⦂ 𝟏) := by
   pimove oneR
 
-/-! ## 7. The cut, and a walk -/
+/-! ## 17. The cut, and a walk -/
 
 /-- `·; · ⊢ (νs)(SrvBody_s ∣ BClntBody_s) :: −:1` (CPT p. 9). -/
 def system : Der S ([] ⨾ [] ⊢ .nu a (Source.SrvBody ∣ Source.BClntBody) ∷ j ⦂ 𝟏) := by
@@ -226,7 +285,7 @@ info: Motions from here:
 #guard_msgs in
 #walk system down 1
 
-/-! ## 8. Out of the explorer: the typing, and its erasure to DILL -/
+/-! ## 18. Out of the explorer: the typing, and its erasure to DILL -/
 
 example : famOfDer server = Source.server := rfl
 example : famOfDer client = Source.client := rfl
@@ -276,7 +335,7 @@ def seqStr (s : Seq) : String :=
 #guard_msgs in
 #eval (famOfDer system).erase.height
 
-/-! ## 9. Running the system -/
+/-! ## 19. Running the system -/
 
 /-- The system of CPT p. 9. -/
 def sysP : Proc := .nu a (Source.SrvBody ∣ Source.BClntBody)
@@ -304,7 +363,11 @@ theorem sys_first_step :
 
 example : reducts incompleteWitness = [] := by decide +kernel
 
-/-! ## 10. The exercise left to the reader: `QClntBody` (CPT p. 12) -/
+/-- Every process of the run is typed, at the system's judgment (G3). -/
+example : ∀ Q ∈ run 10 sysP, Nonempty (Typ ([] ⨾ [] ⊢ Q ∷ j ⦂ 𝟏)) :=
+  typedRun ⟨famOfDer system⟩ 10
+
+/-! ## 21. Exercise B5: `QClntBody` (CPT p. 12) -/
 
 /-- `ServerProto2 ≜ (N ⊸ I ⊸ (N ⊗ 1)) & (N ⊸ (I ⊗ 1))` (p. 11). -/
 def ServerProto2 : Form := (𝟏 ⊸ (𝟏 ⊸ (𝟏 ⊗ 𝟏))) & (𝟏 ⊸ (𝟏 ⊗ 𝟏))
@@ -346,5 +409,228 @@ info: ·; a:(1 ⊸ (1 ⊸ (1 ⊗ 1))) & (1 ⊸ (1 ⊗ 1)) ⊢ a.inr; (νk)a⟨k�
 -/
 #guard_msgs in
 #eval IO.println qclient.render
+
+
+/-! ### The other graded exercises of `Play/PiDILL.lean`: first moves, and solutions -/
+
+-- A1. `·; a:1 ⊢ 0 :: j:1`
+/--
+info: pimove: at goal 0, 1 move applies; no move is made. Try these:
+  [apply] pimove oneL a
+-/
+#guard_msgs in
+example : Att S true ([] ⨾ [(a, 𝟏)] ⊢ .nil ∷ j ⦂ 𝟏) := by
+  pimove
+  all_goals leave_open
+
+def solA1 : Der S ([] ⨾ [(a, 𝟏)] ⊢ .nil ∷ j ⦂ 𝟏) := by
+  pimove oneL a
+  pimove oneR
+
+-- A2. `·; · ⊢ a(b).0 :: a:1 ⊸ 1`
+/--
+info: pimove: at goal 0, 1 move applies; no move is made. Try these:
+  [apply] pimove lolliR 𝟏 𝟏
+-/
+#guard_msgs in
+example : Att S true ([] ⨾ [] ⊢ .inp a b .nil ∷ a ⦂ 𝟏 ⊸ 𝟏) := by
+  pimove
+  all_goals leave_open
+
+def solA2 : Der S ([] ⨾ [] ⊢ .inp a b .nil ∷ a ⦂ 𝟏 ⊸ 𝟏) := by
+  pimove lolliR 𝟏 𝟏
+  pimove oneL b
+  pimove oneR
+
+-- A3. `·; · ⊢ (νb)a⟨b⟩.(0 ∣ 0) :: a:1 ⊗ 1`
+/--
+info: pimove: at goal 0, 1 move applies; no move is made. Try these:
+  [apply] pimove tensorR 𝟏 𝟏 []
+-/
+#guard_msgs in
+example : Att S true ([] ⨾ [] ⊢ .nu b (.out a b (.nil ∣ .nil)) ∷ a ⦂ 𝟏 ⊗ 𝟏) := by
+  pimove
+  all_goals leave_open
+
+def solA3 : Der S ([] ⨾ [] ⊢ .nu b (.out a b (.nil ∣ .nil)) ∷ a ⦂ 𝟏 ⊗ 𝟏) := by
+  pimove tensorR 𝟏 𝟏 []
+  pimove oneR
+  pimove oneR
+
+-- A4. `·; a:1 ⊗ 1 ⊢ 0 :: j:1`, not typable: section 16 pins the query
+
+-- B1. `·; · ⊢ a.case(0, a(b).0) :: a:1 & (1 ⊸ 1)`
+/--
+info: pimove: at goal 0, 1 move applies; no move is made. Try these:
+  [apply] pimove withR 𝟏 (𝟏 ⊸ 𝟏)
+-/
+#guard_msgs in
+example : Att S true ([] ⨾ [] ⊢ .case a .nil (.inp a b .nil) ∷ a ⦂ 𝟏 & (𝟏 ⊸ 𝟏)) := by
+  pimove
+  all_goals leave_open
+
+def solB1 : Der S ([] ⨾ [] ⊢ .case a .nil (.inp a b .nil) ∷ a ⦂ 𝟏 & (𝟏 ⊸ 𝟏)) := by
+  pimove withR 𝟏 (𝟏 ⊸ 𝟏)
+  pimove oneR
+  pimove lolliR 𝟏 𝟏
+  pimove oneL b
+  pimove oneR
+
+-- B2. `·; a:1 & (1 ⊸ 1) ⊢ a.inr; (νb)a⟨b⟩.0 :: j:1`
+/--
+info: pimove: at goal 0, 1 move applies; no move is made. Try these:
+  [apply] pimove withL₂ a 𝟏 (𝟏 ⊸ 𝟏)
+-/
+#guard_msgs in
+example : Att S true ([] ⨾ [(a, 𝟏 & (𝟏 ⊸ 𝟏))] ⊢ .inr a (.nu b (.out a b .nil)) ∷ j ⦂ 𝟏) := by
+  pimove
+  all_goals leave_open
+
+def solB2 : Der S ([] ⨾ [(a, 𝟏 & (𝟏 ⊸ 𝟏))] ⊢ .inr a (.nu b (.out a b .nil)) ∷ j ⦂ 𝟏) := by
+  pimove withL₂ a 𝟏 (𝟏 ⊸ 𝟏)
+  pimove equiv (Proc.nu b (Proc.out a b (Proc.par Proc.nil Proc.nil)))
+    (SCc.nu b (SCc.out a b (SCc.trans (SCc.par_comm Proc.nil Proc.nil) (SCc.par_nil Proc.nil))))
+  pimove lolliL a 𝟏 𝟏 []
+  pimove oneR
+  pimove oneL a
+  pimove oneR
+
+-- B3 is sections 13, 14 and 17 (`server`, `client`, `system`); B5 is
+-- `qclient` above.  B4, B5's `QSimple`, B6 and C1, as in
+-- `PiDILL/MoveTest.lean`, section 10:
+
+/-- `BClntBody2_s ≜ s.inl; (νtea)s⟨tea⟩.(νcc)s⟨cc⟩.s(r).0` (p. 11). -/
+def BClntBody2 : Proc := .inl a Source.BClntBody
+
+/-- `SrvBody2_s ≜ s.case(s(pn).s(cn).(νrc)s⟨rc⟩.0, s(pn).(νpr)s⟨pr⟩.0)`
+(p. 11). -/
+def SrvBody2 : Proc := .case a Source.SrvBody (.inp a e (.nu i (.out a i .nil)))
+
+/-- `QSimple ≜ (νs)(SrvBody2_s ∣ QClntBody_s)` (p. 12). -/
+def QSimple : Proc := .nu a (SrvBody2 ∣ QClntBody)
+
+/-- `Server ≜ !c(s).SrvBody2_s` (p. 13). -/
+def Server2 : Proc := .rep h a SrvBody2
+
+/-- `BClient ≜ (νs)c⟨s⟩.BClntBody2_s` (p. 13). -/
+def BClient2 : Proc := .nu a (.out h a BClntBody2)
+
+/-- `QClient ≜ (νs)c⟨s⟩.QClntBody_s` (p. 13). -/
+def QClient : Proc := .nu a (.out h a QClntBody)
+
+/-- `SharSys ≜ (νc)(Server ∣ BClient ∣ QClient)` (p. 13), `∣` to the left. -/
+def SharSys : Proc := .nu h (.par (.par Server2 BClient2) QClient)
+
+def server2 : Der S ([] ⨾ [] ⊢ SrvBody2 ∷ a ⦂ ServerProto2) := by
+  pimove withR (𝟏 ⊸ (𝟏 ⊸ (𝟏 ⊗ 𝟏))) (𝟏 ⊸ (𝟏 ⊗ 𝟏))
+  · exact server
+  · pimove lolliR 𝟏 (𝟏 ⊗ 𝟏)
+    pimove oneL e
+    pimove equiv (.nu i (.out a i (.nil ∣ .nil))) (.nu i (.out a i (.par_nil .nil)))
+    pimove tensorR 𝟏 𝟏 []
+    pimove oneR
+    pimove oneR
+
+def client2 : Der S ([] ⨾ [(a, ServerProto2)] ⊢ BClntBody2 ∷ j ⦂ 𝟏) := by
+  pimove withL₁ a (𝟏 ⊸ (𝟏 ⊸ (𝟏 ⊗ 𝟏))) (𝟏 ⊸ (𝟏 ⊗ 𝟏))
+  exact client
+
+def system2 : Der S ([] ⨾ [] ⊢ .nu a (SrvBody2 ∣ BClntBody2) ∷ j ⦂ 𝟏) := by
+  pimove cut ServerProto2 []
+  · exact server2
+  · exact client2
+
+def qsimple : Der S ([] ⨾ [] ⊢ QSimple ∷ j ⦂ 𝟏) := by
+  pimove cut ServerProto2 []
+  · exact server2
+  · exact qclient
+
+/-- `(νn)Q ≡ Q` where `n` is not free in `Q`, from S0, Sν0 and Sν∣: the
+certificate of `Q ≡ (νn)Q`, turned round. -/
+def nuFresh (n : Name) (Q : Proc) : SCc :=
+  .symm (.trans (.trans (.trans (.symm (.par_nil Q)) (.par (.refl Q) (.symm (.nu_nil n))))
+    (.nu_par n Q .nil)) (.nu n (.par_nil Q)))
+
+/-- `(νn)(P ∣ Q) ≡ P ∣ Q` where `n` is free in neither. -/
+def nuFreshPar (n : Name) (P Q : Proc) : SCc :=
+  .trans (.symm (.nu_par n P Q)) (.par (.refl P) (nuFresh n Q))
+
+def sharSys : Der S ([] ⨾ [] ⊢ SharSys ∷ j ⦂ 𝟏) := by
+  pimove equiv (.nu h (Server2 ∣ (BClient2 ∣ QClient))) (.nu h (.par_assoc Server2 BClient2 QClient))
+  pimove cut (!ServerProto2) []
+  · pimove bangR ServerProto2
+    exact server2
+  · pimove bangL h h ServerProto2
+    pimove equiv (.nu l (BClient2 ∣ QClient)) (nuFreshPar l BClient2 QClient)
+    pimove cut 𝟏 []
+    · pimove copy ServerProto2
+      pimove withL₁ a (𝟏 ⊸ (𝟏 ⊸ (𝟏 ⊗ 𝟏))) (𝟏 ⊸ (𝟏 ⊗ 𝟏))
+      pimove equiv Source.BClntBodyRules clientCert
+      pimove lolliL a 𝟏 (𝟏 ⊸ (𝟏 ⊗ 𝟏)) []
+      pimove oneR
+      pimove lolliL a 𝟏 (𝟏 ⊗ 𝟏) []
+      pimove oneR
+      pimove tensorL a 𝟏 𝟏
+      pimove oneL d
+      pimove oneL a
+      pimove oneR
+    · pimove oneL l
+      pimove copy ServerProto2
+      pimove withL₂ a (𝟏 ⊸ (𝟏 ⊸ (𝟏 ⊗ 𝟏))) (𝟏 ⊸ (𝟏 ⊗ 𝟏))
+      pimove equiv (Proc.nu k (Proc.out a k (Proc.par Proc.nil (Proc.inp a i Proc.nil))))
+        (SCc.nu k (SCc.out a k (SCc.trans (SCc.par_comm Proc.nil (Proc.inp a i Proc.nil))
+          (SCc.par_nil (Proc.inp a i Proc.nil)))))
+      pimove lolliL a 𝟏 (𝟏 ⊗ 𝟏) []
+      pimove oneR
+      pimove tensorL a 𝟏 𝟏
+      pimove oneL i
+      pimove oneL a
+      pimove oneR
+
+def multi : Der S ([] ⨾ [(x, 𝟏 ⊸ 𝟏), (y, 𝟏 ⊗ 𝟏)] ⊢ .inp y w (.nu k (.out x k .nil)) ∷ j ⦂ 𝟏) := by
+  pimove tensorL y 𝟏 𝟏
+  pimove equiv (Proc.nu k (Proc.out x k (Proc.par Proc.nil Proc.nil)))
+    (SCc.nu k (SCc.out x k (SCc.trans (SCc.par_comm Proc.nil Proc.nil) (SCc.par_nil Proc.nil))))
+  pimove lolliL x 𝟏 𝟏 [(w, 𝟏), (y, 𝟏)]
+  pimove oneL w
+  pimove oneL y
+  pimove oneR
+  pimove oneL x
+  pimove oneR
+
+-- C2. A forwarder at `1 ⊗ 1`: `·; x:1 ⊗ 1 ⊢ x(w).(νv)y⟨v⟩.(0 ∣ 0) :: y:1 ⊗ 1`
+/--
+info: pimove: at goal 0, 1 move applies; no move is made. Try these:
+  [apply] pimove tensorL x 𝟏 𝟏
+-/
+#guard_msgs in
+example : Att S true ([] ⨾ [(x, 𝟏 ⊗ 𝟏)] ⊢ .inp x w (.nu v (.out y v (.nil ∣ .nil))) ∷ y ⦂ 𝟏 ⊗ 𝟏) := by
+  pimove
+  all_goals leave_open
+
+def solC2 : Der S ([] ⨾ [(x, 𝟏 ⊗ 𝟏)] ⊢ .inp x w (.nu v (.out y v (.nil ∣ .nil))) ∷ y ⦂ 𝟏 ⊗ 𝟏) := by
+  pimove tensorL x 𝟏 𝟏
+  pimove tensorR 𝟏 𝟏 [(w, 𝟏)]
+  pimove oneL w
+  pimove oneR
+  pimove oneL x
+  pimove oneR
+
+-- C3. `≡` by the decider and the tactic
+/-- info: true -/
+#guard_msgs in
+#eval scongB (.nu b (.nu c (.out a b .nil ∣ .out c d .nil))) (.nu c (.out c d .nil) ∣ .nu b (.out a b .nil))
+
+example : Proc.nu b (.nu c (.out a b .nil ∣ .out c d .nil)) ≡ₛ
+    (.nu c (.out c d .nil) ∣ .nu b (.out a b .nil)) := by
+  scong
+
+-- D1. Every process of the run of `QSimple` is typed
+example : ∀ Q ∈ run 10 QSimple, Nonempty (Typ ([] ⨾ [] ⊢ Q ∷ j ⦂ 𝟏)) :=
+  typedRun ⟨famOfDer qsimple⟩ 10
+
+-- D2. The system of p. 11 can make a step, by G4
+example : ∃ Q, Proc.nu a (SrvBody2 ∣ BClntBody2) ⟶ Q :=
+  progress _ j ⟨famOfDer system2⟩ ⟨[a], SrvBody2, BClntBody2, rfl, .refl _⟩
 
 end PiDILL.TutorialTest

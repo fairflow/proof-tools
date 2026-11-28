@@ -1,10 +1,12 @@
 /-
 # `Play/PiDILL.lean`: πDILL, session types for the π-calculus, a move at a time
 
-A file for a person who wants to try the type system.  Prepared
-2026-11-28 by an agent of the campaign; every exercise is run in the tests
-(`PiDILL/MoveTest.lean`, section 10), with the moves offered at its first
-step pinned and a typing built.  It is in no library: no `lake build`
+A file for a person who wants to try the type system: the exercises of
+the tutorial page `PiDILL/tutorial.md`, graded.  Prepared 2026-11-28 by
+an agent of the campaign; every exercise is run in the tests, with the
+moves offered at its first step pinned and a solution built
+(`PiDILL/TutorialTest.lean`, section 21; those of p. 9 to p. 13 also in
+`PiDILL/MoveTest.lean`, section 10).  It is in no library: no `lake build`
 builds it and nothing imports it.  Build the instance first
 (`lake build PiDILL.Tactic` in `calculi/DILL/`), then open this file in
 the editor and type.
@@ -94,13 +96,31 @@ typed open, without an error.  When a typing is done, delete that line
 and change `Att S true` to `Der S`: a derivation, which `famOfDer` carries
 to a typing of the source's system (`Typ`, `PiDILL/Typing.lean`).
 
-Reference derivations: `PiDILL/MoveTest.lean`.  They are not in this file
-on purpose.
+**The grades.**
+
+| grade | what it asks |
+|---|---|
+| ★ | a move or two; reading a rule |
+| ★★ | a typing of a few lines, perhaps one `≡` |
+| ★★★ | a typing that wants an idea |
+| ★★★★ | a proof in Lean, from the theorems |
+
+The exercises of grade ★★★★ are statements with `sorry`: the file then
+elaborates with a warning for each, and none is an error.  Delete the
+`sorry` and write the proof.
+
+Solutions: `PiDILL/TutorialTest.lean`, section 21.  They are not in this
+file on purpose.
 -/
 import PiDILL.Tactic
 import PiDILL.Source
+import PiDILL.SCTactic
+import PiDILL.TypedRun
+import PiDILL.Progress
 
 open ProofTools ProofTools.Explore DILL PiDILL PiDILL.Letters
+
+open PiDILL.SCP
 
 /-! ## The source's processes (CPT pp. 9-13), with `N = I = 1`
 
@@ -145,14 +165,77 @@ def QClient : Proc := .nu a (.out h a QClntBody)
 /-- `SharSys ≜ (νc)(Server ∣ BClient ∣ QClient)` (p. 13), `∣` to the left. -/
 def SharSys : Proc := .nu h (.par (.par Server BClient) QClient)
 
-/-! ## 1. One client, one server (CPT p. 9)
+
+/-! # Part A (★): one rule at a time -/
+
+/-! ## A1. `·; a:1 ⊢ 0 :: j:1`
+
+`0` provides `j:1` (T1R) only with an empty linear zone; the hypothesis
+`a:1` is used up by T1L, which leaves the process as it is. -/
+
+example : Att S true ([] ⨾ [(a, 𝟏)] ⊢ .nil ∷ j ⦂ 𝟏) := by
+  pimove
+  all_goals leave_open
+
+/-! ## A2. Receiving: `·; · ⊢ a(b).0 :: a:1 ⊸ 1`
+
+The process receives `b` on the channel it provides (T⊸R): the received
+name becomes a linear hypothesis. -/
+
+example : Att S true ([] ⨾ [] ⊢ .inp a b .nil ∷ a ⦂ 𝟏 ⊸ 𝟏) := by
+  pimove
+  all_goals leave_open
+
+/-! ## A3. Sending: `·; · ⊢ (νb)a⟨b⟩.(0 ∣ 0) :: a:1 ⊗ 1`
+
+T⊗R: a fresh `b` is sent on `a`; the first `0` provides `b:1`, the second
+the rest of the session on `a`. -/
+
+example : Att S true ([] ⨾ [] ⊢ .nu b (.out a b (.nil ∣ .nil)) ∷ a ⦂ 𝟏 ⊗ 𝟏) := by
+  pimove
+  all_goals leave_open
+
+/-! ## A4. Not typable: `·; a:1 ⊗ 1 ⊢ 0 :: j:1`
+
+`0` uses no session, and a linear session must be used.  No move applies
+to the judgment as it stands, so a query there is an error and the file
+has none: type `pimove` yourself on a line before `all_goals`; the
+message will be "pimove: no move applies at goal 0".  Then type
+`pimove tensorL a 𝟏 𝟏`: "the move does not apply to goal 0: T⊗L: the
+process is not an input x(y).P on the move's name x". -/
+
+example : Att S true ([] ⨾ [(a, 𝟏 ⊗ 𝟏)] ⊢ .nil ∷ j ⦂ 𝟏) := by
+  all_goals leave_open
+
+/-! # Part B (★★): short typings -/
+
+/-! ## B1. Offering a choice: `·; · ⊢ a.case(0, a(b).0) :: a:1 & (1 ⊸ 1)`
+
+T&R: the provider offers two branches, one for each component of `&`. -/
+
+example : Att S true ([] ⨾ [] ⊢ .case a .nil (.inp a b .nil) ∷ a ⦂ 𝟏 & (𝟏 ⊸ 𝟏)) := by
+  pimove
+  all_goals leave_open
+
+/-! ## B2. Making a choice: `·; a:1 & (1 ⊸ 1) ⊢ a.inr; (νb)a⟨b⟩.0 :: j:1`
+
+The user of B1's session picks the second branch (T&L2), then sends a
+name.  T⊸L wants `(νb)a⟨b⟩.(P ∣ Q)`: the query offers the `≡` that
+puts `0 ∣` in. -/
+
+example : Att S true ([] ⨾ [(a, 𝟏 & (𝟏 ⊸ 𝟏))] ⊢ .inr a (.nu b (.out a b .nil)) ∷ j ⦂ 𝟏) := by
+  pimove
+  all_goals leave_open
+
+/-! ## B3. One client, one server (CPT p. 9)
 
 The client first: its process is the source's, so the first move is the
 `≡` that puts `0 ∣` under the first output (the sent name `tea` has type
 `1`, and `0` provides it).  Then T⊸L, and again at the second output.  The
 server is T⊸R twice, T1L twice, and T⊗R after one `≡`.  The system is a
 cut on `s:ServerProto`: type `pimove cut ServerProto []`, then the two
-premises are the server and the client. -/
+premises are the server and the client.  (The page walks through all
+three, sections 13, 14 and 17.) -/
 
 example : Att S true ([] ⨾ [(a, ServerProto)] ⊢ BClntBody ∷ j ⦂ 𝟏) := by
   pimove
@@ -166,10 +249,10 @@ example : Att S true ([] ⨾ [] ⊢ .nu a (.par SrvBody BClntBody) ∷ j ⦂ �
   pimove
   all_goals leave_open
 
-/-! ## 2. With a choice: `ServerProto2` (CPT p. 11)
+/-! ## B4. With a choice: `ServerProto2` (CPT p. 11)
 
 The server offers two operations (T&R); the client picks the first (T&L1),
-and is then the client of exercise 1. -/
+and is then the client of B3. -/
 
 example : Att S true ([] ⨾ [] ⊢ SrvBody2 ∷ a ⦂ ServerProto2) := by
   pimove
@@ -183,7 +266,7 @@ example : Att S true ([] ⨾ [] ⊢ .nu a (.par SrvBody2 BClntBody2) ∷ j ⦂ �
   pimove
   all_goals leave_open
 
-/-! ## 3. The other operation: `QClntBody`, `QSimple` (CPT p. 12) -/
+/-! ## B5. The other operation: `QClntBody`, `QSimple` (CPT p. 12) -/
 
 example : Att S true ([] ⨾ [(a, ServerProto2)] ⊢ QClntBody ∷ j ⦂ 𝟏) := by
   pimove
@@ -193,7 +276,20 @@ example : Att S true ([] ⨾ [] ⊢ QSimple ∷ j ⦂ 𝟏) := by
   pimove
   all_goals leave_open
 
-/-! ## 4. A shared server (CPT p. 13)
+/-! ## B6. Two sessions at once (CPT p. 9)
+
+`x:A⊸1, y:A⊗1 ⊢ y(w).(νk)x⟨k⟩.0 :: −:1`, at `A = 1` (at another `A` the
+sent `k` needs an identity process: divergence W5).  T⊗L, then `≡` and
+T⊸L: which of `w:1`, `y:1` go to the premise that provides `k`?  Any
+division works; T1L uses up what each premise is given. -/
+
+example : Att S true ([] ⨾ [(x, 𝟏 ⊸ 𝟏), (y, 𝟏 ⊗ 𝟏)] ⊢ .inp y w (.nu k (.out x k .nil)) ∷ j ⦂ 𝟏) := by
+  pimove
+  all_goals leave_open
+
+/-! # Part C (★★★): typings that want an idea -/
+
+/-! ## C1. A shared server (CPT p. 13)
 
 The server is replicated (T!R); each client copies its session from the
 shared `c:ServerProto2` (Tcopy).  The whole system is not typed "by T!L
@@ -236,28 +332,50 @@ example : Att S true ([] ⨾ [] ⊢ SharSys ∷ j ⦂ 𝟏) := by
   pimove
   all_goals leave_open
 
-/-! ## 5. Two sessions at once (CPT p. 9)
+/-! ## C2. A forwarder: `·; x:1 ⊗ 1 ⊢ x(w).(νv)y⟨v⟩.(0 ∣ 0) :: y:1 ⊗ 1`
 
-`x:A⊸1, y:A⊗1 ⊢ y(w).(νk)x⟨k⟩.0 :: −:1`, at `A = 1` (at another `A` the
-sent `k` needs an identity process: divergence W5).  T⊗L, then `≡` and
-T⊸L: which of `w:1`, `y:1` go to the premise that provides `k`?  Any
-division works; T1L uses up what each premise is given. -/
+It receives on `x` and sends on `y`: the session `1 ⊗ 1` passed on, the
+identity process of G2 at that type.  After T⊗L the linear zone has `w:1`
+and `x:1`; T⊗R divides it: which goes where? -/
 
-example : Att S true ([] ⨾ [(x, 𝟏 ⊸ 𝟏), (y, 𝟏 ⊗ 𝟏)] ⊢ .inp y w (.nu k (.out x k .nil)) ∷ j ⦂ 𝟏) := by
+example : Att S true ([] ⨾ [(x, 𝟏 ⊗ 𝟏)] ⊢ .inp x w (.nu v (.out y v (.nil ∣ .nil))) ∷ y ⦂ 𝟏 ⊗ 𝟏) := by
   pimove
   all_goals leave_open
 
-/-! ## 6. Not typable: `·; a:1 ⊗ 1 ⊢ 0 :: j:1`
+/-! ## C3. Deciding `≡`
 
-`0` uses no session, and a linear session must be used.  No move applies
-to the judgment as it stands, so a query there is an error and the file
-has none: type `pimove` yourself on a line before `all_goals`; the
-message will be "pimove: no move applies at goal 0".  Then type
-`pimove tensorL a 𝟏 𝟏`: "the move does not apply to goal 0: T⊗L: the
-process is not an input x(y).P on the move's name x". -/
+Which of these pairs are structurally congruent?  Predict first, then ask
+the decider (`#eval scongB P Q`, the first line below), then prove the
+congruent ones with the tactic `scong` (or `decide +kernel`) and the
+others false with `decide +kernel`.
 
-example : Att S true ([] ⨾ [(a, 𝟏 ⊗ 𝟏)] ⊢ .nil ∷ j ⦂ 𝟏) := by
-  all_goals leave_open
+1. `(νb)(νc)(a⟨b⟩.0 ∣ c⟨d⟩.0)` and `(νc)c⟨d⟩.0 ∣ (νb)a⟨b⟩.0`;
+2. `(νb)a⟨b⟩.0` and `(νc)a⟨c⟩.0`;
+3. `a(b).b⟨b⟩.0` and `a(b).a⟨b⟩.0`. -/
+
+#eval scongB (.nu b (.nu c (.out a b .nil ∣ .out c d .nil))) (.nu c (.out c d .nil) ∣ .nu b (.out a b .nil))
+
+/-! # Part D (★★★★): proofs in Lean, from the theorems -/
+
+/-! ## D1. A run of `QSimple` stays typed
+
+Subject reduction (G3), through `typedRun`: from a typing of `QSimple`
+(B5), every process of its run is typed.  First move:
+`exact typedRun ⟨_⟩ 10`, with the typing of B5 (`famOfDer` of it) in the
+hole. -/
+
+example : ∀ Q ∈ run 10 QSimple, Nonempty (Typ ([] ⨾ [] ⊢ Q ∷ j ⦂ 𝟏)) := by
+  sorry
+
+/-! ## D2. The system of p. 11 is not stuck
+
+Progress (G4): a closed system typed at `j:1` that is live (has a guard
+at the top, up to `≡` and restrictions) reduces.  First move:
+`refine progress _ j ⟨_⟩ ⟨[a], SrvBody2, BClntBody2, ?_, ?_⟩`, with the
+typing of B4 in the hole. -/
+
+example : ∃ Q, Proc.nu a (.par SrvBody2 BClntBody2) ⟶ Q := by
+  sorry
 
 /-! ## To look at a typing that is built
 

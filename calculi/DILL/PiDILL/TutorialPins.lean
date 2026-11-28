@@ -7,10 +7,97 @@ import PiDILL.Tactic
 import PiDILL.Run
 import PiDILL.Results
 import PiDILL.Identity
+import PiDILL.Completeness
+import PiDILL.Continuation
+import PiDILL.Progress
+import PiDILL.TypedRun
+import PiDILL.CongDecide
+import PiDILL.SCCertifier
+import PiDILL.SCTactic
 import ProofTools.Audit.Statement
 
 open PiDILL
 set_option pp.funBinderTypes true
+
+/--
+info: def PiDILL.Typ.erase {j : PJ} : Typ j → DILL.Fam true j.seq
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.Typ.erase
+
+/--
+info: theorem PiDILL.fnDeclared : FnDeclared
+  where PiDILL.FnDeclared :=
+    ∀ (j : PJ) (a : Typ j) (n : Name), n ∈ j.proc.fn → n ∈ j.names
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.fnDeclared
+
+/--
+info: theorem PiDILL.soundness : Soundness
+  where PiDILL.Soundness :=
+    ∀ (j : PJ), Nonempty (Typ j) → DILL.Valid j.seq
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.soundness
+
+/--
+info: def PiDILL.extraction : Extraction
+  where PiDILL.Extraction :=
+    (Γ Δ : List Hyp) →
+      (z : Name) →
+        (C : DILL.Form) →
+          (Γ ⨾ Δ ⊢ Proc.nil ∷ z ⦂ C).names.Nodup →
+            (d : DILL.Fam true { unr := tys Γ, lin := tys Δ, goal := C }) →
+              d.inPi = true → (P : Proc) × { t : Typ (Γ ⨾ Δ ⊢ P ∷ z ⦂ C) // t.erase = d }
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.extraction
+
+/--
+info: theorem PiDILL.completeness : Completeness
+  where PiDILL.Completeness :=
+    ∀ (Γ Δ : List Hyp) (z : Name) (C : DILL.Form),
+      (Γ ⨾ Δ ⊢ Proc.nil ∷ z ⦂ C).names.Nodup →
+        (∀ (A : DILL.Form), A ∈ C :: (tys Γ ++ tys Δ) → isSession A = true) →
+          DILL.Derivable { unr := tys Γ, lin := tys Δ, goal := C } → ∃ (P : Proc), Nonempty (Typ (Γ ⨾ Δ ⊢ P ∷ z ⦂ C))
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.completeness
+
+/--
+info: def PiDILL.identity : Identity
+  where PiDILL.Identity :=
+    (Γ : List Hyp) →
+      (x y : Name) →
+        (A : DILL.Form) →
+          isSession A = true →
+            (Γ ⨾ [(x, A)] ⊢ Proc.nil ∷ y ⦂ A).names.Nodup →
+              (P : Proc) ×
+                { t : Typ (Γ ⨾ [(x, A)] ⊢ P ∷ y ⦂ A) // t.cutFree = true ∧ ∀ (n : Name), n ∈ P.fn → n = x ∨ n = y }
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.identity
+
+/-- info: PROVED · axioms: Quot.sound, propext -/
+#guard_msgs in #statement_status PiDILL.not_identityExactAtOne
+
+/--
+info: theorem PiDILL.subjectReduction : SubjectReduction
+  where PiDILL.SubjectReduction :=
+    ∀ (Γ Δ : List Hyp) (P Q : Proc) (z : Name) (C : DILL.Form),
+      Nonempty (Typ (Γ ⨾ Δ ⊢ P ∷ z ⦂ C)) → P ⟶ Q → Nonempty (Typ (Γ ⨾ Δ ⊢ Q ∷ z ⦂ C))
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.subjectReduction
+
+/--
+info: theorem PiDILL.progress : Progress
+  where PiDILL.Progress :=
+    ∀ (P : Proc) (x : Name), Nonempty (Typ ([] ⨾ [] ⊢ P ∷ x ⦂ DILL.Form.one)) → Live P → ∃ (Q : Proc), P ⟶ Q
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.progress
 
 /--
 info: def PiDILL.step_sound : S.SoundT Typ
@@ -30,6 +117,60 @@ PROVED · axioms: Quot.sound, propext
 #guard_msgs in #statement PiDILL.famToDer
 
 /--
+info: theorem PiDILL.reducts_sound {P Q : Proc} (h : Q ∈ reducts P) : P ⟶ Q
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.reducts_sound
+
+/--
+info: theorem PiDILL.typedRun {Γ Δ : List Hyp} {P : Proc} {z : Name} {C : DILL.Form} (t : Nonempty (Typ (Γ ⨾ Δ ⊢ P ∷ z ⦂ C)))
+  (n : Nat) (Q : Proc) : Q ∈ run n P → Nonempty (Typ (Γ ⨾ Δ ⊢ Q ∷ z ⦂ C))
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.typedRun
+
+/-- info: PROVED · axioms: Quot.sound, propext -/
+#guard_msgs in #statement_status PiDILL.not_reducts_complete
+
+/--
+info: def PiDILL.scongDecider : SCongDecider
+  where PiDILL.SCongDecider :=
+    { f : Proc → Proc → Bool // ∀ (P Q : Proc), f P Q = true ↔ P ≡ₛ Q }
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.scongDecider
+
+/--
+info: def PiDILL.scongCertifier : SCongCertifier
+  where PiDILL.SCongCertifier :=
+    Certify.Certifier SCongSpec SCc SCongHolds
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.scongCertifier
+
+/--
+info: theorem PiDILL.cd_scongCertifier_complete : SCongCertifierComplete scongCertifier
+  where PiDILL.SCongCertifierComplete :=
+    fun (K : SCongCertifier) => ∀ (s : SCongSpec), SCongHolds s → ∃ (c : SCc), K.check s c = true
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.cd_scongCertifier_complete
+
+/--
+info: def PiDILL.scongRefuter : SCongRefuter SCr
+  where PiDILL.SCongRefuter :=
+    fun (R : Type) => Certify.Certifier SCongSpec R fun (s : SCongSpec) => ¬SCongHolds s
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.scongRefuter
+
+/--
+info: theorem PiDILL.cd_scongRefuter_complete (s : SCongSpec) (h : ¬SCongHolds s) : scongRefuter.check s SCr.nf = true
+PROVED · axioms: Quot.sound, propext
+-/
+#guard_msgs in #statement PiDILL.cd_scongRefuter_complete
+
+/--
 info: theorem PiDILL.SCc.check_sound {c : SCc} {P Q : Proc} : c.check = some (P, Q) → P ≡ₛ Q
 PROVED · axioms: Quot.sound, propext
 -/
@@ -41,38 +182,17 @@ PROVED · axioms: Quot.sound, propext
 -/
 #guard_msgs in #statement PiDILL.SCc.complete
 
-/--
-info: def PiDILL.Typ.erase {j : PJ} : Typ j → DILL.Fam true j.seq
-PROVED · axioms: Quot.sound, propext
--/
-#guard_msgs in #statement PiDILL.Typ.erase
-
-/--
-info: theorem PiDILL.soundness : Soundness
-  where PiDILL.Soundness :=
-    ∀ (j : PJ), Nonempty (Typ j) → DILL.Valid j.seq
-PROVED · axioms: Quot.sound, propext
--/
-#guard_msgs in #statement PiDILL.soundness
-
-/--
-info: theorem PiDILL.reducts_sound {P Q : Proc} (h : Q ∈ reducts P) : P ⟶ Q
-PROVED · axioms: Quot.sound, propext
--/
-#guard_msgs in #statement PiDILL.reducts_sound
-
-/-- info: PROVED · axioms: Quot.sound, propext -/
-#guard_msgs in #statement_status PiDILL.not_reducts_complete
-
+#guard_msgs (drop info) in #statement_location PiDILL.SCong
 #guard_msgs (drop info) in #statement_location PiDILL.PJ
 #guard_msgs (drop info) in #statement_location PiDILL.Typ
-#guard_msgs (drop info) in #statement_location PiDILL.step
-#guard_msgs (drop info) in #statement_location PiDILL.SCong
-#guard_msgs (drop info) in #statement_location PiDILL.SCc
-#guard_msgs (drop info) in #statement_location PiDILL.SCc.check
-#guard_msgs (drop info) in #statement_location PiDILL.famOfDer
 #guard_msgs (drop info) in #statement_location PiDILL.PJ.seq
-#guard_msgs (drop info) in #statement_location PiDILL.extraction
+#guard_msgs (drop info) in #statement_location PiDILL.Live
+#guard_msgs (drop info) in #statement_location PiDILL.Termination
+#guard_msgs (drop info) in #statement_location PiDILL.step
 #guard_msgs (drop info) in #statement_location PiDILL.reducts
 #guard_msgs (drop info) in #statement_location PiDILL.run
 #guard_msgs (drop info) in #statement_location PiDILL.incompleteWitness
+#guard_msgs (drop info) in #statement_location PiDILL.scongB
+#guard_msgs (drop info) in #statement_location PiDILL.SCc
+#guard_msgs (drop info) in #statement_location PiDILL.SCc.check
+#guard_msgs (drop info) in #statement_location PiDILL.famOfDer
