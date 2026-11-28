@@ -56,3 +56,12 @@ exercises file warns of it. **For the skill**: before declaring a
 calculus's notation, check that the symbol is not already a notation of
 core Lean (`#check (· ∣ ·)`); prefer one that is not, or scope it under
 a namespace that is opened only where it is meant.
+
+## 7. Two agents, one namespace (2026-11-28)
+
+The agents of briefs 1-5 and 2-2 each declared `PiDILL.rename_self`
+in files neither imported from the other; a module importing both
+would have failed, and building by target hid it. The agent of 2-2
+found it and renamed its own. **For the skill**: when two agents write
+in one namespace at once, tell each a prefix for its auxiliary lemmas,
+and build the whole library together before recording either.

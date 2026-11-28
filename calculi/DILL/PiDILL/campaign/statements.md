@@ -22,7 +22,7 @@ each statement. Its other remarks:
   may contain atoms, `⊤` or `0`: the route already planned;
 * G3 will need weakening and renaming lemmas for `Typ`.
 
-Status on 2026-11-28: S0, G1a, G1b, G1c, G2 PROVED; G2′ REFUTED (proved false); G3, G4, G7 OPEN.
+Status on 2026-11-28: S0, G1a, G1b, G1c, G2, G3 PROVED; G2′ REFUTED (proved false); G4, G7 OPEN.
 
 The definitions the statements use (`PiDILL/Statements.lean`):
 `isSession` (no atom, `⊤`, `0`), `Typ.cutFree` (no Tcut, no Tcut!),
@@ -95,7 +95,20 @@ typed process.
 
 `SubjectReduction`. Read back, agrees. CPT Thm 4.4. `Nonempty`: a typing is data and a
 reduction is a proposition, so the typing of `Q` is asserted to exist.
-OPEN.
+**PROVED**: `PiDILL.subjectReduction` (`PiDILL/Continuation.lean`), by
+an agent ([brief-2-2.md](brief-2-2.md), 18:53 to 20:29 GMT), built again
+by the operator with the whole library (73 jobs), `#print axioms`
+`[propext, Quot.sound]`. The source's route: the transition system of
+Fig. 1 (`PiDILL/LTS.lean`), Prop. 2.5 (`PiDILL/Harmony.lean`: `≡` keeps
+transitions; every reduction is a τ-transition followed by `≡`),
+equivariance of typing under swapping (`Typ.swap`), part of Lemma A.1
+(`Typ.label`), the principal Lemmas A.2–A.10 (`PiDILL/Principal.lean`,
+`Continuation.lean`), Thm A.1 (`sr_trans_of`). Two divergences of the
+auxiliary transition system from Fig. 1, which the statement does not
+mention: transitions are closed under `≡α` on the source, and the input
+rule takes its continuation up to `≡`; both are transitions of Fig. 1
+up to `≡`, and G3 is stated over `⟶` alone. Screened: the first
+reducts of `system` and `sharedOne` are typed (`PiDILL/SRExamples.lean`).
 
 ### G4. Progress
 
@@ -160,8 +173,9 @@ the replicated server alone, which has none.
     SubjectReduction → Nonempty (Typ (Γ ⨾ Δ ⊢ P ∷ z ⦂ C)) →
       ∀ n, ∀ Q ∈ run n P, Nonempty (Typ (Γ ⨾ Δ ⊢ Q ∷ z ⦂ C))
 
-`run_typed`. **PROVED** as a conditional; what it gives without its
-hypothesis is OPEN with G3.
+`run_typed`. **PROVED** as a conditional; and without its hypothesis,
+since G3 is PROVED: `typedRun` (`PiDILL/TypedRun.lean`), with every
+process of the run of the system of p. 9 typed (`system_run_typed`).
 
 ### R4. Completeness of the function, up to `≡`
 
