@@ -229,6 +229,12 @@ outputs could be batched to a certification process"). Stated in
 
     SCongSpec  := Proc × Proc          SCongHolds s := s.1 ≡ₛ s.2
 
+**Statuses for G8's results.** Besides PROVED, REFUTED and OPEN, a
+congruence or a refutation of one may be **found**: answered by the
+compiled engine, its certificate kept, not yet checked by the kernel.
+It is PROVED (or REFUTED) only once the kernel has checked the
+certificate, at the later time (the reviewer, 21:27).
+
 ### G8a. A certifier for `≡`
 
     SCongCertifier := Certify.Certifier SCongSpec SCc SCongHolds

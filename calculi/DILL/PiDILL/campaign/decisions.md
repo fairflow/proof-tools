@@ -277,6 +277,24 @@ policy).
   kernel.
 * **Cost to reverse**: none.
 
+## 2026-11-28 21:30 GMT. A word of the reviewer, relayed: two times, not one
+
+* **The words** (to the directing session, 21:27, relayed in full):
+  "returning to our muttons on the campaigns: you have understood and
+  your assistants that the purpose of lean-certify is to use a
+  compiled, rapid checker/theorem prover/refutation engine to find
+  results, and to have a route to check those results in the kernel at
+  a more convenient time, preferably (if they happen at the same time
+  there is likely to be less, if some, gain)."
+* **Decided**: around G8's certifiers, in this order: a compiled runner
+  that answers questions about `≡` (one or a file) and keeps the
+  certificates; a generated file of facts, certified in chunks later,
+  with its script; a status **found** (found by the compiled engine,
+  not yet checked by the kernel) apart from PROVED; the two times and
+  the certificate sizes measured separately; the tactic `scong` last.
+  Passed to the agent of brief 2-3 at 21:30.
+* **Cost to reverse**: none.
+
 ## Stops
 
 | date | what was asked, and why only the reviewer can answer it | what went on meanwhile | the answer, in the reviewer's words |
