@@ -141,6 +141,13 @@ def Termination : Prop :=
   ∀ j : PJ, Nonempty (Typ j) →
     ¬ ∃ f : Nat → Proc, f 0 = j.proc ∧ ∀ n, f n ⟶ f (n + 1)
 
+/-- **G8**, structural congruence decided (the reviewer's word, 2026-11-28
+20:40): a function on pairs of processes that answers `true` exactly when
+they are structurally congruent (CPT Def. 2.2, with `≡α`).  Data: the
+function is to run in the kernel (`decide +kernel` on instances). -/
+abbrev SCongDecider : Type :=
+  { f : Proc → Proc → Bool // ∀ P Q : Proc, f P Q = true ↔ P ≡ₛ Q }
+
 end PiDILL
 
 #axioms_within_file [propext, Quot.sound]
