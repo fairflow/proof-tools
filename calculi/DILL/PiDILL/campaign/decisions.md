@@ -252,9 +252,8 @@ policy).
 * **What it is**: two commands, and a statement of purpose.
 * **What it changes**: two new goals after the closing page. **G8**: a
   decision procedure for `≡ₛ`, `scongB P Q = true ↔ P ≡ₛ Q`, by a normal
-  form; ported (the method, not the code) from the reviewer's private
-  repository, whose π-calculus has `≡` characterised as isomorphism of
-  shapes, since CSlib has no π-calculus. **G9**: a protocol of the
+  form; the method (not code) is taken from one of the reviewer's own
+  repositories, which is not public; CSlib has no π-calculus. **G9**: a protocol of the
   literature on session types, beyond the source's examples, specified
   and checked in πDILL. Both begin after the toolchain move tonight, so
   that their builds are on v4.36.0.

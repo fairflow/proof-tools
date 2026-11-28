@@ -133,8 +133,8 @@ Exceptions to the axiom policy: none.
 * **Words of the reviewer during the campaign**: 5, all commands, one
   of them also a correction to the method (`decisions.md`); no stop.
 * **Next, at the reviewer's word of 20:40**: G8, a decision procedure
-  for `≡` by a normal form, the method ported from the reviewer's own
-  π-calculus (where `≡` is isomorphism of shapes); G9, a protocol of the
+  for `≡` by a normal form, the method (not code) taken from one of the
+  reviewer's own repositories, which is not public; G9, a protocol of the
   literature in πDILL, the Two-Buyer protocol in binary form with
   delegation first. Base πDILL has no recursion and no data, which most
   protocols in use need: each would be a campaign of its own.
