@@ -22,7 +22,7 @@ each statement. Its other remarks:
   may contain atoms, `⊤` or `0`: the route already planned;
 * G3 will need weakening and renaming lemmas for `Typ`.
 
-Status on 2026-11-28: S0, G1a, G1b, G1c, G2, G3 PROVED; G2′ REFUTED (proved false); G4, G7 OPEN.
+Status on 2026-11-28: S0, G1a, G1b, G1c, G2, G3, G4 PROVED; G2′ REFUTED (proved false); G7 OPEN; G5, G6 not stated.
 
 The definitions the statements use (`PiDILL/Statements.lean`):
 `isSession` (no atom, `⊤`, `0`), `Typ.cutFree` (no Tcut, no Tcut!),
@@ -119,6 +119,15 @@ composition of replicated servers" is read as "not live" (CPT Lemma
 A.11). OPEN. Screened: `Live` of the closed system of p. 9 needs the
 sent name's restriction pulled out first, `(νs)(νtea)(SrvBody ∣ s⟨tea⟩.…)`;
 the witness is `[s, tea]`, not `[s]`, which a first try got wrong.
+**PROVED**: `PiDILL.progress` (`PiDILL/Progress.lean`), by the agent of
+brief 2-2 (20:32 to 20:47 GMT), built again by the operator with the
+whole library (78 jobs), `#print axioms` `[propext, Quot.sound]`. The
+source's route: Lemma 4.3 / A.11 as `pg_claim` (a typed process with a
+top-level guard, or a goal other than `1`, has a τ-transition, a visible
+action on another name, or the action its type promises on its
+channel), then Lemma A.1 and the "if" half of Prop. 2.5.2
+(`pg_tau_red`, `PiDILL/ProgressTau.lean`). Screened: `system_live`,
+`system_progress` (`PiDILL/ProgressExamples.lean`).
 
 ### Not yet stated
 
