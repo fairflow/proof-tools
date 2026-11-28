@@ -21,6 +21,27 @@ Contents: 1 the six steps, for a calculus; 2 what is by hand; 3 the
 refutation side and its levels; 4 the producer; 5 statements, tests and
 measurements; 6 deciders.
 
+**What the split is for: two times, not one.** The reviewer, 2026-11-28:
+"the purpose of lean-certify is to use a compiled, rapid checker/theorem
+prover/refutation engine to find results, and to have a route to check
+those results in the kernel at a more convenient time, preferably (if
+they happen at the same time there is likely to be less, if some, gain)."
+
+- **Finding** is the compiled runner: it answers at once, as often as
+  wanted, and keeps the certificate of each answer.
+- **Certifying** is the kernel, later and in batches: a file of facts
+  written from the kept certificates, built in chunks when the machine
+  is free. It needs no second search.
+- A result found and not yet certified is **found**, a status of its
+  own in the record. It is not PROVED or REFUTED, and not
+  "machine-checked", until the kernel has checked its certificate.
+- So the design of a Run stage starts from the runner and the file of
+  facts (§5), and the record says for every result which of the two
+  times it has reached.
+- A tactic that runs the producer while a file is elaborated finds and
+  certifies at the same time. It is a convenience inside a proof and
+  has little of the gain; it is never the only route.
+
 ## 1. The six steps, for a calculus
 
 The pattern of `lean-certify`: the theory says what holds; an untrusted
