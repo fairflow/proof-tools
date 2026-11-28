@@ -326,3 +326,39 @@ rebuilds and compares at each `trans`. So for `≡ₛ` on these sizes the
 proved decider in the kernel is the quicker way to a kernel-checked
 answer; a certificate pays where the search is costly, and this one is
 cheap.
+
+## G9: the Two-Buyer protocol (`PiDILL/TwoBuyer.lean`, `TwoBuyerProofs.lean`)
+
+Honda, Yoshida, Carbone, POPL 2008, §2.3 (p. 275), the global type
+§3.2 (p. 277); rendered as in Caires and Pérez, FORTE 2016 (Def. 7, the
+medium; Example 2; Thm 4): a fourth process, the **medium**, holds one
+session with each party, so the sessions form a star, a tree of cuts.
+Delegation was weighed and not taken: πDILL has neither free output of
+a held channel nor a forwarder, so Buyer1 would stay in as a relay.
+What the rendering changes of the protocol: every message goes through
+the medium (two communications each); no data (each value a fresh
+channel of type `1`); Buyer1's share a choice, "half" or "less", which
+stands in for the test `quote − contrib ≤ 99`; synchronous, where HYC is
+asynchronous; no recursion. By the agent of brief 2-4, built again by
+the operator with the whole library (98 jobs); `#print axioms`
+`[propext, Quot.sound]` on each.
+
+| statement | name | status |
+|---|---|---|
+| each party and the medium typed | `PartiesTyped`, `tb_partiesTyped` | PROVED |
+| the system typed at `·; · ⊢ − :: z:1`, either share | `TwoBuyerTyped`, `tb_typed` | PROVED |
+| session fidelity: every multi-step reduct typed at the same judgment (from G3) | `TwoBuyerFidelity`, `tb_fidelity` | PROVED |
+| deadlock freedom: every live reduct reduces (from G4) | `TwoBuyerDeadlockFree`, `tb_deadlockFree` | PROVED |
+| every process of the run typed | `TwoBuyerRunTyped`, `tb_runTyped` | PROVED |
+| the accept branch: 14 reductions, then nothing left, the address and date exchanged | `TwoBuyerAcceptRun`, `tb_acceptRun` | PROVED |
+| the quit branch: 10 reductions, the address and date never sent | `TwoBuyerQuitRun`, `tb_quitRun` | PROVED |
+| each run ends `≡ 0` | `TwoBuyerEndsInNil`, `tb_endsInNil` | PROVED |
+| the system `≡` CP's flat form | `TwoBuyerFlat`, `tb_flat` | PROVED (from `pidillcong`'s certificates) |
+| the two shares give systems not `≡` | `TwoBuyerSharesDiffer`, `tb_sharesDiffer` | PROVED (a refutation certificate) |
+| HYC's cyclic three-session system is not typable | `TwoBuyerCyclicUntypable` | OPEN: needs an inversion from a typing up to `≡` to a cut tree; the argument is in prose in `TwoBuyerProofs.lean`. The cyclic system itself runs the protocol peer to peer without getting stuck: what it lacks is a typing, not progress |
+
+The `≡` questions of the protocol (10) went to the compiled runner
+`pidillcong`: 9 yes, certificates of 54 to 793 steps, each found in at
+most 10 ms; 1 no; none flagged; all checked by the kernel later from
+`TwoBuyerFacts.lean` (24 s). Not read back: G9's statements are of a
+protocol of ours over the source's, and were screened by its runs.

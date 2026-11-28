@@ -349,6 +349,25 @@ policy).
   the exercises file brought into step with it.
 * **Cost to reverse**: none.
 
+## 2026-11-28 22:21 GMT. G9 received, built again, recorded
+
+* **The sources fetched** by the agent of brief 2-4, public, under the
+  reviewer's standing word, now in `~/Lean/built/dill-applications/sources/`:
+  `hyc-popl08.pdf` (340 988 bytes, from
+  https://www.doc.ic.ac.uk/~yoshida/multiparty/multiparty.pdf),
+  `cp-forte16-hal-01432929.pdf` (671 633 bytes, from
+  https://inria.hal.science/hal-01432929/document),
+  `cp-arxiv-1407.4242.pdf` (517 430 bytes, from
+  https://arxiv.org/pdf/1407.4242v1.pdf; not used). The JACM copy could
+  not be got (404).
+* **Decided** (the agent's, kept): the medium rendering of Caires and
+  Pérez, not delegation (`statements.md`, G9).
+* **Built again**: the whole library (98 jobs), the axioms of each G9
+  theorem, the exercise `Play/TwoBuyer.lean` without error.
+* **OPEN**: the untypability of the cyclic system; it needs an
+  inversion lemma the campaign does not have.
+* **Cost to reverse**: none.
+
 ## Stops
 
 | date | what was asked, and why only the reviewer can answer it | what went on meanwhile | the answer, in the reviewer's words |
