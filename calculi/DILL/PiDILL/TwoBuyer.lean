@@ -334,6 +334,19 @@ HYC's three pairwise sessions are no tree of cuts.  Expected true, OPEN
 def TwoBuyerCyclicUntypable : Prop :=
   ∀ (half : Bool) (x : Name) (C : Form), ¬ Nonempty (Typ ([] ⨾ [] ⊢ cyclicSystem half ∷ x ⦂ C))
 
+/-- **Deadlock freedom, applied to the protocol's own states**: every
+process of the system's run but the last is live (CPT p. 18), so
+`TwoBuyerDeadlockFree` applies to it (the directing session's reading of
+15d6ad0). -/
+def TwoBuyerRunLive : Prop :=
+  ∀ half, ∀ Q ∈ (run 20 (system half)).dropLast, Live Q
+
+/-- **The runs end by reduction, not only by the step function**: the
+last process of each run has no reduction at all (`reducts` is known
+incomplete, R4). -/
+def TwoBuyerEndStuck : Prop :=
+  ∀ half, ∃ P, tb_final half = some P ∧ ¬ ∃ R, P ⟶ R
+
 end PiDILL.TwoBuyer
 
 #axioms_within_file [propext, Quot.sound]

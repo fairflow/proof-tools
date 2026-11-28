@@ -357,6 +357,19 @@ the operator with the whole library (98 jobs); `#print axioms`
 | the two shares give systems not `≡` | `TwoBuyerSharesDiffer`, `tb_sharesDiffer` | PROVED (a refutation certificate) |
 | HYC's cyclic three-session system is not typable | `TwoBuyerCyclicUntypable` | OPEN: needs an inversion from a typing up to `≡` to a cut tree; the argument is in prose in `TwoBuyerProofs.lean`. The cyclic system itself runs the protocol peer to peer without getting stuck: what it lacks is a typing, not progress |
 
+**Stated after the directing session's check of 15d6ad0**, before any
+proof, in a commit of their own:
+
+| statement | name | status |
+|---|---|---|
+| every process of each run but the last is live, so deadlock freedom applies to the protocol's own states | `TwoBuyerRunLive` | OPEN |
+| the last process of each run has no reduction at all, not only none that `reducts` lists | `TwoBuyerEndStuck` | OPEN |
+
+"Session fidelity" as proved is: every reduct of the closed system is
+typed at `z:1`. That each party's session is still described by its
+type after a step is what subject reduction means; no theorem here
+names a party's session type after a step.
+
 The `≡` questions of the protocol (10) went to the compiled runner
 `pidillcong`: 9 yes, certificates of 54 to 793 steps, each found in at
 most 10 ms; 1 no; none flagged; all checked by the kernel later from
