@@ -79,3 +79,14 @@ choosing the route to the kernel, measure the kernel's check of a
 certificate against the kernel's run of a proved decider where one
 exists; the gain of a certificate is in proportion to the cost of the
 search it removes, and it can be negative.
+
+## 9. Statements first, when an agent writes them (2026-11-28, G9)
+
+Three times today in this campaign an agent's named statements reached
+`main` in the same commit as their proofs (the directing session's
+count, at 15d6ad0): the brief described the statements in prose and
+asked for them "before any proof", but the agent wrote both and
+reported once. **For the skill** (`templates/brief.md`): a brief that
+leaves the statements to the agent says, in so many words, "write the
+named statements, build them and report them; then prove them", and the
+operator commits the statements on their own before the proofs.
