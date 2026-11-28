@@ -1,8 +1,26 @@
 # πDILL: the statements
 
 Each goal as a named Lean statement (`PiDILL/Statements.lean`), with its
-source, its status, and its screening. Read back: not yet (a cold reader
-is the next check, `SKILL.md` stage 2, step 3).
+source, its status, and its screening.
+
+**Read back** on 2026-11-28 by a cold reader given an extract of the
+definitions and statements with comments removed and the statements
+named T1–T8 (S0, G1a, G1b, G1c, G2, G2′, G3, G4 in that order), and
+nothing else. Each reading agrees with the source's item, as said under
+each statement. Its other remarks:
+
+* a cut-free typing may still use `equiv`, so may contain `ν` and `∣`
+  that `≡` introduced: intended (`cutFree` counts Tcut and Tcut! only,
+  and erasure of such a typing has no cut);
+* T!R allows `y = x` (`!x(x).Q`), and Tcut! checks `y` against `Γ` only,
+  unlike the other binding rules: harmless up to `≡α`, and as the source
+  writes them (U1 asks freshness only of names that a rule's conclusion
+  could capture);
+* `bn` counts binders at every depth, so U2's side conditions are
+  stronger than needed; `≡α` makes up the difference;
+* G1c needs cut elimination and identity expansion, since cut formulas
+  may contain atoms, `⊤` or `0`: the route already planned;
+* G3 will need weakening and renaming lemmas for `Typ`.
 
 Status on 2026-11-28, 16:42 GMT: G1a PROVED; the rest OPEN. S0, G2′, G2 and G1b are with an agent (`brief-2-1.md`).
 
@@ -15,7 +33,7 @@ The definitions the statements use (`PiDILL/Statements.lean`):
 
     ∀ j : PJ, Typ j → ∀ n ∈ j.proc.fn, n ∈ j.names
 
-`FnDeclared`. No item of the source: the second transcription found
+`FnDeclared`. Read back, agrees ("looks true"). No item of the source: the second transcription found
 that T1L and T!R rely on it and the source states it nowhere. OPEN.
 Screened: on the source's typings `client`, `system`, `sharedOne` the
 free names (`[0, 0, 0]`, `[]`, `[]`) are among the declared ones.
@@ -24,7 +42,7 @@ free names (`[0, 0, 0]`, `[]`, `[]`) are among the declared ones.
 
     ∀ j : PJ, Nonempty (Typ j) → Valid j.seq
 
-`Soundness`. CPT p. 13 (the rules are DILL's, erased); by `Typ.erase`
+`Soundness`. Read back, agrees. CPT p. 13 (the rules are DILL's, erased); by `Typ.erase`
 and DILL's S3. **PROVED**: `PiDILL.soundness` (`PiDILL/Results.lean`),
 within `[propext, Quot.sound]`.
 
@@ -34,7 +52,7 @@ within `[propext, Quot.sound]`.
       (d : Fam true (tys Γ ⨾ tys Δ ⟹ C)) → d.inPi = true →
       (P : Proc) × { t : Typ (Γ ⨾ Δ ⊢ P ∷ z ⦂ C) // t.erase = d }
 
-`Extraction`. CPT Fig. 3. The process in the judgment of the hypothesis
+`Extraction`. Read back, agrees: erasure onto the derivations with no init, ⊤R, 0L. CPT Fig. 3. The process in the judgment of the hypothesis
 is a placeholder: only its names are asked to be distinct. OPEN.
 
 ### G1c. Completeness for session types
@@ -42,7 +60,7 @@ is a placeholder: only its names are asked to be distinct. OPEN.
     ∀ Γ Δ z C, (Γ ⨾ Δ ⊢ 0 ∷ z ⦂ C).names.Nodup → (every formula of C, Γ, Δ a session type) →
       Derivable (tys Γ ⨾ tys Δ ⟹ C) → ∃ P, Nonempty (Typ (Γ ⨾ Δ ⊢ P ∷ z ⦂ C))
 
-`Completeness`. Route: DILL's cut elimination (S8), init at atoms only
+`Completeness`. Read back, agrees. Route: DILL's cut elimination (S8), init at atoms only
 (S11; no atoms, so no init), the subformula property (S12; no `⊤`, `0`),
 then G1b. OPEN.
 
@@ -52,7 +70,7 @@ then G1b. OPEN.
       (Γ ⨾ [(x, A)] ⊢ 0 ∷ y ⦂ A).names.Nodup →
       (P : Proc) × { t : Typ (Γ ⨾ [(x, A)] ⊢ P ∷ y ⦂ A) // t.cutFree ∧ ∀ n ∈ P.fn, n = x ∨ n = y }
 
-`Identity`. CPT Prop. 3.1, at any `Γ` (the source has `Γ = ·`; G1b's
+`Identity`. Read back, agrees. CPT Prop. 3.1, at any `Γ` (the source has `Γ = ·`; G1b's
 route needs it at any `Γ`). The source says the process contains
 *exactly* the free names `x, y`; this statement says *among*, because:
 
@@ -64,12 +82,15 @@ route needs it at any `Γ`). The source says the process contains
 `x:1` and provide `y:1` are T1L and T1R, which put neither name into the
 process, and `≡` keeps the free names; so every such `P` has no free
 name. To be proved false (by S0's kind of induction). Not yet proved.
+Read back: the reader found it false at every `x ≠ y`, unprompted, by two
+lemmas: a channel of type `1`, provided or used, never occurs free in a
+typed process.
 
 ### G3. Subject reduction
 
     ∀ Γ Δ P Q z C, Nonempty (Typ (Γ ⨾ Δ ⊢ P ∷ z ⦂ C)) → P ⟶ Q → Nonempty (Typ (Γ ⨾ Δ ⊢ Q ∷ z ⦂ C))
 
-`SubjectReduction`. CPT Thm 4.4. `Nonempty`: a typing is data and a
+`SubjectReduction`. Read back, agrees. CPT Thm 4.4. `Nonempty`: a typing is data and a
 reduction is a proposition, so the typing of `Q` is asserted to exist.
 OPEN.
 
@@ -77,7 +98,7 @@ OPEN.
 
     ∀ P x, Nonempty (Typ ([] ⨾ [] ⊢ P ∷ x ⦂ 𝟏)) → Live P → ∃ Q, P ⟶ Q
 
-`Progress`. CP10 Thm 5.8; CPT Thm 4.5, whose "terminated, or a
+`Progress`. Read back, agrees; the reader notes that `(νu)(!u(y).0 ∣ 0)` is typable, does not reduce and is not live, as the statement needs. CP10 Thm 5.8; CPT Thm 4.5, whose "terminated, or a
 composition of replicated servers" is read as "not live" (CPT Lemma
 A.11). OPEN. Screened: `Live` of the closed system of p. 9 needs the
 sent name's restriction pulled out first, `(νs)(νtea)(SrvBody ∣ s⟨tea⟩.…)`;

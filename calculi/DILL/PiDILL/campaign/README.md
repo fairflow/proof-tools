@@ -16,7 +16,7 @@ Waiting on the reviewer: nothing.
 |---|---|---|---|
 | 0. Survey | done (16:24 to 16:31 GMT, 2026-11-28) | the encoding screened in scratch (16:26): `deriving` for processes and judgments, a fragment of the family and its erasure to DILL, structural and within the bound | [plan.md](plan.md), [skeleton.md](skeleton.md), [decisions.md](decisions.md) |
 | 1. Adopt | steps 1–4 done (16:31 to 16:38 GMT); the second transcription compared, 17 of 17 agree, its remarks entered (W4–W7, U5–U7, S0); steps 5–8 (moves, explorer, tests, exercises) not begun | `#rules`: 18 rules (Fig. 2's 17 and `equiv`); `#slime`: one computed index found and repaired, then none; the source's typings as terms: client, server, their cut, a replicated server with one client | [rule-table.md](rule-table.md), `PiDILL/Proc.lean`, `PiDILL/Typing.lean`, `PiDILL/Erase.lean`, `PiDILL/Source.lean`, `PiDILL/Audit.lean` |
-| 2. Prove | statements written (S0, G1a–c, G2, G2′, G3, G4); G1a PROVED, the rest OPEN; the reading back running; S0, G2′, G2, G1b with an agent ([brief-2-1.md](brief-2-1.md)) | screened on the source's typings | [statements.md](statements.md), `PiDILL/Statements.lean`, `PiDILL/Results.lean` |
+| 2. Prove | statements written (S0, G1a–c, G2, G2′, G3, G4); G1a PROVED, the rest OPEN; read back by a cold reader, all agree (G2′ found false by the reader, as expected); S0, G2′, G2, G1b with an agent ([brief-2-1.md](brief-2-1.md)) | screened on the source's typings | [statements.md](statements.md), `PiDILL/Statements.lean`, `PiDILL/Results.lean` |
 | 3. Run | not begun | — | — |
 | 4. Explore | not begun | — | — |
 
