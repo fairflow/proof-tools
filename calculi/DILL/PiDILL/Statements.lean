@@ -133,6 +133,14 @@ composition of replicated servers" read as "not live"). -/
 def Progress : Prop :=
   ∀ (P : Proc) (x : Name), Nonempty (Typ ([] ⨾ [] ⊢ P ∷ x ⦂ 𝟏)) → Live P → ∃ Q, P ⟶ Q
 
+/-- **G7**, termination (standing list 4; Pérez, Caires, Pfenning, Toninho,
+ESOP 2012, Thm 4.17: "If Γ ; Δ ⊢ P :: T then P ⇓", where `P ⇓` is "there
+is no infinite reduction path from P", p. 545): no typed process starts
+an infinite sequence of reductions. -/
+def Termination : Prop :=
+  ∀ j : PJ, Nonempty (Typ j) →
+    ¬ ∃ f : Nat → Proc, f 0 = j.proc ∧ ∀ n, f n ⟶ f (n + 1)
+
 end PiDILL
 
 #axioms_within_file [propext, Quot.sound]

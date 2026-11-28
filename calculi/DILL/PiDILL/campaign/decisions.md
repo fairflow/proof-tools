@@ -189,6 +189,21 @@ policy).
   relation of an `LTS` with the one label τ; the bridge was not written.
 * **Cost to reverse**: none.
 
+## 2026-11-28 19:04 GMT. Normalisation: its source read, G7 stated
+
+* **The source's file**: `esop12-logrel.pdf` (347 320 bytes, from
+  https://web.tecnico.ulisboa.pt/bernardo.toninho/papers/esop12-logrel.pdf),
+  fetched 2026-11-28 19:03 GMT into `~/Lean/built/dill-applications/sources/`,
+  its text beside it in `../text/`; public material, under the reviewer's
+  standing word.
+* **Confirmed**: Thm 4.17 (Termination), "If Γ ; Δ ⊢ P :: T then P ⇓",
+  `P ⇓` meaning no infinite reduction path (p. 545); the type system and
+  reduction are CPT's.
+* **Decided**: the statement `Termination` (G7) in the source's form.
+  **Not taken**: `Acc (fun Q P => P ⟶ Q) j.proc`, stronger
+  constructively, and not what the source states.
+* **Cost to reverse**: none.
+
 ## Stops
 
 | date | what was asked, and why only the reviewer can answer it | what went on meanwhile | the answer, in the reviewer's words |

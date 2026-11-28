@@ -22,7 +22,7 @@ each statement. Its other remarks:
   may contain atoms, `⊤` or `0`: the route already planned;
 * G3 will need weakening and renaming lemmas for `Typ`.
 
-Status on 2026-11-28: S0, G1a, G1b, G1c, G2 PROVED; G2′ REFUTED (proved false); G3, G4 OPEN.
+Status on 2026-11-28: S0, G1a, G1b, G1c, G2 PROVED; G2′ REFUTED (proved false); G3, G4, G7 OPEN.
 
 The definitions the statements use (`PiDILL/Statements.lean`):
 `isSession` (no atom, `⊤`, `0`), `Typ.cutFree` (no Tcut, no Tcut!),
@@ -111,7 +111,22 @@ the witness is `[s, tea]`, not `[s]`, which a first try got wrong.
 
 G5 (Thm 4.1) and G6 (Thm 4.3): they need the conversions of CPT
 Figs 4–6 as a relation on DILL derivations, a further transcription.
-Normalisation (standing entry 4): its source is to be read first.
+Normalisation (standing entry 4) is now stated, as G7 below.
+
+### G7. Termination
+
+    ∀ j : PJ, Nonempty (Typ j) → ¬ ∃ f : Nat → Proc, f 0 = j.proc ∧ ∀ n, f n ⟶ f (n + 1)
+
+`Termination`. Pérez, Caires, Pfenning, Toninho, *Linear logical
+relations for session-based concurrency*, ESOP 2012, Thm 4.17 (p. 546),
+with `P ⇓` "no infinite reduction path from P" (p. 545), proved there by
+a logical predicate on types. Stated in the source's form, not as `Acc`
+(which is stronger without classical logic). Not read back yet. OPEN,
+and expected to stay OPEN within this campaign's budget (the plan).
+Screened: `untyped_loop` (`PiDILL/Screen.lean`, PROVED): the untyped
+`x⟨a⟩.0 ∣ !x(z).x⟨z⟩.0` reduces to itself, so the hypothesis of typing
+is what the statement rests on; that process is not typable, by hand
+(T!R provides `x`, so the server's body cannot use it), not in Lean.
 
 ## Run (`PiDILL/Run.lean`)
 
