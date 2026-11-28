@@ -11,3 +11,5 @@ text/
 *.fls
 *.fdb_latexmk
 build.log
+# The built report: rebuilt from the .tex, delivered from ~/Lean/built/
+*.pdf
