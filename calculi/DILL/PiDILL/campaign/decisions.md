@@ -108,6 +108,41 @@ policy).
   (renaming against `≡α`, freshness) are the largest cost this choice
   brings; G3 may show it.
 
+## 2026-11-28 17:03 GMT. A word of the reviewer: existing Lean, CSlib first
+
+* **The words**: "I should point you to the Locus manager agent and the
+  fairflow/locus GitHub repo cloned locally already, as materials we
+  have already built refer to the pi-calculus as a bigraphical reactive
+  system. I don't think we need to base this current development off
+  bigraphs but it's relevant work and may contain ideas and
+  implementation techniques esp visualisations that we can use either
+  directly or indirectly. Also we are moving into territory that may
+  already covered in whole or in part by CSlib. By default we should
+  check that useful and growing Lean resource before every campaign. One
+  option is to import theory from CSlib but that has risks as well as
+  rewards. Please check this next"; then, while it was being done, "Do
+  NOT build CSlib" (typed in this session).
+* **What it is**: a command; and a correction to the method (CSlib to be
+  checked before every campaign: method note 5).
+* **What it changes**: nothing built. The check is `related-lean.md`;
+  CSlib was read as source only and not built. The Locus project manager
+  session was asked about `Pi/` and the drawing tools.
+
+## 2026-11-28 17:03 GMT. Stage 0, again: CSlib is not imported
+
+* **Decided**: no import of CSlib; a labelled transition system or a
+  bisimulation, where needed, is defined here in the shape of CSlib's
+  `LTS`.
+* **Not taken**: importing CSlib's `LTS` and bisimulation (Mathlib,
+  `Classical.choice` against the bound, a toolchain six minor versions
+  ahead, the module system; `related-lean.md`).
+* **Why**: CSlib has no π-calculus, session types or intuitionistic
+  linear logic at `8b510d0`; what it has would cost the axiom policy and
+  the toolchain.
+* **Rests on it**: the policy `[propext, Quot.sound]`; G4's route.
+* **Cost to reverse**: a stage (a bridge to CSlib's `LTS` is a map, if
+  the shapes are kept alike).
+
 ## Stops
 
 | date | what was asked, and why only the reviewer can answer it | what went on meanwhile | the answer, in the reviewer's words |

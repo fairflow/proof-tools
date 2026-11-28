@@ -37,3 +37,12 @@ decides.
    `h.2`) fixed it. Proposed: a line in `reference/certify.md` beside the
    note on well-founded recursion: a function the kernel must run takes
    the parts of a conjunction by projection, not by pattern matching.
+5. **Existing Lean libraries, before every campaign** (2026-11-28, the
+   reviewer's word, `decisions.md` 17:03). The skill's Q5 asks whether
+   the calculus "has been formalised already, in any prover", and the
+   survey searched papers; it did not look in CSlib, nor in the
+   reviewer's own repositories (locus has a π-calculus). Proposed: Q5
+   names CSlib (`leanprover/cslib`) and the reviewer's repositories as
+   places to look every time, read as source (never built: it needs
+   Mathlib), with a table of what each has, and a decision on importing
+   weighed against the axiom policy and the toolchain.
