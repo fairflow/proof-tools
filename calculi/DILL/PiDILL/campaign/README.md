@@ -1,0 +1,29 @@
+# πDILL: campaign folder
+
+The status board. The session-typed π-calculus πDILL of Caires,
+Pfenning and Toninho (MSCS 2016), built on the Lean DILL of
+`calculi/DILL/`. The target, the place of the files and the rules of
+the project: [decisions.md](decisions.md), the first entry.
+
+Operator: the owner session of `calculi/DILL/` (Claude Opus 5.5), under
+the skill `calculus-campaign` at `919342e`.
+
+Waiting on the reviewer: nothing.
+
+## Status
+
+| stage | state | the checks | where |
+|---|---|---|---|
+| 0. Survey | done (16:24 to 16:45 GMT, 2026-11-28) | the encoding screened in scratch (16:30): `deriving` for processes and judgments, a fragment of the family and its erasure to DILL, structural and within the bound | [plan.md](plan.md), [skeleton.md](skeleton.md), [decisions.md](decisions.md) |
+| 1. Adopt | begun | — | — |
+| 2. Prove | not begun | — | — |
+| 3. Run | not begun | — | — |
+| 4. Explore | not begun | — | — |
+
+## Files here
+
+* [decisions.md](decisions.md): each choice, with its cost to reverse;
+  each word of the reviewer.
+* [plan.md](plan.md): the five questions, the goals, the encoding.
+* [skeleton.md](skeleton.md): the source's numbered items.
+* [cost-log.md](cost-log.md), [method-notes.md](method-notes.md).
