@@ -238,6 +238,27 @@ policy).
 * **Cost to reverse**: a campaign of its own, beginning with the
   transcription of Figs 4–7.
 
+## 2026-11-28 20:40 GMT. A word of the reviewer: ≡ made algorithmic; a realistic protocol
+
+* **The words**: "ok, send me the closing page when it's done but you
+  need to port, import, define and make algorithmic the ≡ relation,
+  that's a big gap in the formalisation so far.  If you can find a more
+  realistic, useful specification of a protocol using πDILL than the
+  examples used so far that would be interesting.  My hope is that this
+  work will bring a formal strength to existing protocol specification
+  and verification efforts, and also teach us here how the methodology
+  works in the "real world".  feasible?"; then "I should have said,
+  port, import OR define AND make algorithmic!"
+* **What it is**: two commands, and a statement of purpose.
+* **What it changes**: two new goals after the closing page. **G8**: a
+  decision procedure for `≡ₛ`, `scongB P Q = true ↔ P ≡ₛ Q`, by a normal
+  form; ported (the method, not the code) from the reviewer's private
+  repository, whose π-calculus has `≡` characterised as isomorphism of
+  shapes, since CSlib has no π-calculus. **G9**: a protocol of the
+  literature on session types, beyond the source's examples, specified
+  and checked in πDILL. Both begin after the toolchain move tonight, so
+  that their builds are on v4.36.0.
+
 ## Stops
 
 | date | what was asked, and why only the reviewer can answer it | what went on meanwhile | the answer, in the reviewer's words |
