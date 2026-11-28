@@ -211,10 +211,13 @@ policy).
   `~/Lean/built/toolchain-plan/toolchain-plan-v2.md` §8). This campaign
   commits and pushes what is built by 23:30, and does not rebase onto
   `main` after 23:59 until that session reports.
-* **Agreed**: repairs inside `calculi/DILL` that v4.36.0 needs are made
-  here, as commits on this session's branch, fetched from the local
-  repository (never pushed). Pinned messages and the kernel's times are
-  measured again after the move.
+* **Agreed** (amended at that session's word, 19:10 GMT): a repair
+  inside `calculi/DILL` that v4.36.0 needs is made in its fresh clone,
+  `~/Lean/v4.36.0/proof-tools/calculi/DILL/`, where there is a v4.36.0
+  build to test it, and committed by that session; or sent to it as a
+  patch under `~/Lean/v4.36.0/patches/`. A repair that would change a
+  statement waits for the reviewer. Changed pins are read here. The
+  kernel's times are measured again after the move.
 
 ## Stops
 
