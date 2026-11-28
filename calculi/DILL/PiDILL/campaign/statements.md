@@ -4,7 +4,7 @@ Each goal as a named Lean statement (`PiDILL/Statements.lean`), with its
 source, its status, and its screening. Read back: not yet (a cold reader
 is the next check, `SKILL.md` stage 2, step 3).
 
-Status on 2026-11-28: every statement OPEN; none proved.
+Status on 2026-11-28, 16:42 GMT: G1a PROVED; the rest OPEN. S0, G2′, G2 and G1b are with an agent (`brief-2-1.md`).
 
 The definitions the statements use (`PiDILL/Statements.lean`):
 `isSession` (no atom, `⊤`, `0`), `Typ.cutFree` (no Tcut, no Tcut!),
@@ -25,7 +25,8 @@ free names (`[0, 0, 0]`, `[]`, `[]`) are among the declared ones.
     ∀ j : PJ, Nonempty (Typ j) → Valid j.seq
 
 `Soundness`. CPT p. 13 (the rules are DILL's, erased); by `Typ.erase`
-and DILL's S3. OPEN (two lines expected).
+and DILL's S3. **PROVED**: `PiDILL.soundness` (`PiDILL/Results.lean`),
+within `[propext, Quot.sound]`.
 
 ### G1b. Extraction
 
