@@ -17,11 +17,8 @@ The built copy is `~/Lean/built/dill-applications/dill-applications.pdf`,
 with the sources and their text beside it
 (`~/Lean/built/dill-applications/sources/`, `text/`).
 
-Removed from git 2026-11-28: the PDF had been committed in the two
-commits before 51105ca, against the rule that built documents are not
-committed. At the reviewer's word the history was rewritten the same day,
-so no commit on `main` holds it (those commits are now 772eac2 and
-e6680d7).
+Built documents are not committed, and the PDF was purged from
+`main`'s history on 2026-11-28.
 
 The selection: (1) πDILL session types (Caires and Pfenning 2010);
 (2) the linear authorization logic with consumable credentials (Garg,
