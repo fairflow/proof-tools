@@ -258,6 +258,25 @@ policy).
   and checked in πDILL. Both begin after the toolchain move tonight, so
   that their builds are on v4.36.0.
 
+## 2026-11-28 20:58 GMT. A word of the reviewer, relayed: G8 in the shape of lean-certify
+
+* **The words** (to the directing session, 21:00 by its clock, relayed
+  in full): "as usual we could consider folding the ≡ into a
+  lean-certify campaign so proofs can run much more quickly and their
+  outputs could be batched to a certification process."
+* **Decided**: yes. G8 in three layers: G8a, a certifier for `≡` whose
+  certificates are the explorer's `SCc` (its checker's soundness is
+  already PROVED, `Cong.lean`); G8b, a certifier against `≡` by
+  invariants, incomplete, its gaps flagged; G8c, `SCongDecider` as
+  stated, the complete half. An untrusted compiled producer, an
+  `Engine`, and a tactic that closes `P ≡ₛ Q` goals from a certificate
+  found at elaboration time. Batching (`certify_chunks`) with G9.
+  Stated in `Statements.lean` (375425e) before any proof; the agent of
+  brief 2-3 told the same at 20:57.
+* **Not taken**: only the decider (G8c), whose search would run in the
+  kernel.
+* **Cost to reverse**: none.
+
 ## Stops
 
 | date | what was asked, and why only the reviewer can answer it | what went on meanwhile | the answer, in the reviewer's words |
