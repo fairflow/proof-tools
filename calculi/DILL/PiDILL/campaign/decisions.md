@@ -219,6 +219,25 @@ policy).
   statement waits for the reviewer. Changed pins are read here. The
   kernel's times are measured again after the move.
 
+## 2026-11-28 20:35 GMT. G5 and G6 not stated in this campaign
+
+* **Decided**: Thm 4.1 (simulation of reduction by proof conversion,
+  G5) and Thm 4.3 (proof reduction is process reduction, G6) are left
+  unstated: OPEN, not attempted.
+* **Why**: both are statements about a relation on derivations that the
+  source gives in Figs 4–7 (computational, cut, commuting and cut!
+  conversions), which come through the text extraction as broken
+  layout and would be transcribed from the figures, then read back,
+  before any statement; that transcription is a stage's work, and the
+  toolchain move tonight closes the day. What they add at the level of
+  processes is in hand: G3 is PROVED, and its principal Lemmas A.2–A.10
+  (`PiDILL/Principal.lean`, `PiDILL/Continuation.lean`) are the
+  process-level content of Fig. 4's squares.
+* **Not taken**: stating them over `Typ` without the figures; that
+  would be a statement not read from the source (rule 1).
+* **Cost to reverse**: a campaign of its own, beginning with the
+  transcription of Figs 4–7.
+
 ## Stops
 
 | date | what was asked, and why only the reviewer can answer it | what went on meanwhile | the answer, in the reviewer's words |
