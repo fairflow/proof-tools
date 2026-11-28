@@ -22,7 +22,7 @@ each statement. Its other remarks:
   may contain atoms, `⊤` or `0`: the route already planned;
 * G3 will need weakening and renaming lemmas for `Typ`.
 
-Status on 2026-11-28: S0, G1a, G1b, G1c, G2, G3, G4 PROVED; G2′ REFUTED (proved false); G7 OPEN; G5, G6 not stated.
+Status on 2026-11-28: S0, G1a, G1b, G1c, G2, G3, G4, G8a, G8b, G8c PROVED; G2′ REFUTED (proved false); G7 OPEN; G5, G6 not stated.
 
 The definitions the statements use (`PiDILL/Statements.lean`):
 `isSession` (no atom, `⊤`, `0`), `Typ.cutFree` (no Tcut, no Tcut!),
@@ -258,6 +258,16 @@ OPEN.
   `Source.lean` and `SRExamples.lean`, each closed by a certificate;
   one corrupted certificate refused.
 
+**PROVED** (2026-11-28, by the agent of brief 2-3, built again by the
+operator with the whole library, 135 jobs, `#print axioms`
+`[propext, Quot.sound]`): `scongCertifier : SCongCertifier`
+(`PiDILL/SCCertifier.lean`), its checker `c.check == some s`
+(`cd_scongCertifier_check_iff`), and
+`cd_scongCertifier_complete : SCongCertifierComplete scongCertifier`.
+Lints R2, R3 pass; a corrupted certificate is refused (`SCTest.lean`).
+The hand-written congruences of `Source.lean` and `SRExamples.lean`
+are closed by certificates found by the compiled producer.
+
 ### G8b. A certifier against `≡`
 
     SCongRefuter R := Certify.Certifier SCongSpec R (fun s => ¬ s.1 ≡ₛ s.2)
@@ -273,9 +283,44 @@ refutes and of the pairs it leaves flagged, so that its incompleteness
 is on record as data (the false rows of brief 2-3's table among them);
 one wrong refutation certificate refused.
 
+**PROVED**: `scongRefuter : SCongRefuter SCr` (`SCCertifier.lean`).
+`SCr` has three reasons: `fn n` (a name free on one side only),
+`count g d` (different numbers of prefixes of kind `g` at depth `d`,
+invariant by `cd_cnt_scong`), and `nf` (G8c's decision answers false),
+the last making it complete (`cd_scongRefuter_complete`). Pinned
+(`SCTest.lean`): the cheap reasons settle `!x(y).0 ∣ !x(y).0` against
+`!x(y).0` and `(νx)x⟨x⟩.0` against `x⟨x⟩.0`; they leave flagged one
+binder against two, `x(y).y⟨y⟩.0` against `x(y).x⟨y⟩.0`, and
+`x⟨y⟩.z⟨y⟩.0 ∣ z⟨y⟩.0` against `z⟨y⟩.x⟨y⟩.0 ∣ x⟨y⟩.0`, which `nf`
+refutes. A wrong refutation is refused.
+
 ### G8c. `≡` decided
 
     SCongDecider := { f : Proc → Proc → Bool // ∀ P Q, f P Q = true ↔ P ≡ₛ Q }
 
 The complete half: the normal form's invariance under every clause of
-`≡ₛ`. With it, G8b can be made complete. OPEN.
+`≡ₛ`. With it, G8b can be made complete. **PROVED**: `scongDecider`
+(`PiDILL/CongDecide.lean`), `cd_scongB_iff : scongB P Q = true ↔ P ≡ₛ Q`,
+through a nameless form and its congruence `TC`
+(`cd_scong_iff_tc`, `PiDILL/CongDB.lean`; `CD.cd_decT_iff`,
+`PiDILL/CongNF*.lean`): restrictions pulled out at each level, `0` and
+unused restrictions dropped, levels matched up to a permutation of
+binders and threads by an exhaustive search. Every screen of brief 2-3
+answers as expected (`CongDecideTest.lean`, by `decide +kernel`), and
+four more run by the operator. There is a `Decidable (P ≡ₛ Q)` instance.
+
+**The two times, measured** (17 pairs: the brief's screens and the
+congruences written by hand in `Source.lean` and `SRExamples.lean`;
+`SCFound.tsv`, `SCFacts.lean`). Every pair has reached both times:
+found by the compiled runner `pidillcong`, then checked by the kernel
+from the kept certificates in chunks of 4 (`certify_chunks`; the file of
+17 facts builds in about 1.8 s); 13 congruences PROVED, 4 REFUTED, none
+left at found. Finding took microseconds to about a millisecond a pair,
+compiled. **The finding that was not expected**: the kernel checks an
+`SCc` certificate 1 to 7 times more slowly than it runs the proved
+decider on the same pair (the largest, 206 steps: 68 ms against 9 ms),
+because every step of an `SCc` carries whole processes, which `check`
+rebuilds and compares at each `trans`. So for `≡ₛ` on these sizes the
+proved decider in the kernel is the quicker way to a kernel-checked
+answer; a certificate pays where the search is costly, and this one is
+cheap.

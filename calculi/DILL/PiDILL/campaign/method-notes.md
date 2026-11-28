@@ -65,3 +65,17 @@ would have failed, and building by target hid it. The agent of 2-2
 found it and renamed its own. **For the skill**: when two agents write
 in one namespace at once, tell each a prefix for its auxiliary lemmas,
 and build the whole library together before recording either.
+
+## 8. A certificate is not always quicker to check than the decider is to run (2026-11-28, G8)
+
+For `≡ₛ`, the kernel checked a found certificate (`SCc`, a proof of
+`≡` step by step, each step carrying whole processes) 1 to 7 times more
+slowly than it ran the proved decider on the same pair. The certificate
+format, not the split, is the cause: a format that names only the
+matching (the permutation of binders and threads, level by level) would
+be checked against the normal forms in one pass. **For the skill**
+(`reference/certify.md`, where the two times are described): before
+choosing the route to the kernel, measure the kernel's check of a
+certificate against the kernel's run of a proved decider where one
+exists; the gain of a certificate is in proportion to the cost of the
+search it removes, and it can be negative.

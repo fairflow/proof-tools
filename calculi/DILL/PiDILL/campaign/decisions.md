@@ -311,6 +311,23 @@ policy).
   times, taken apart, show what combining them costs.
 * **Cost to reverse**: none.
 
+## 2026-11-28 21:42 GMT. G8 received, built again, recorded
+
+* **Received** from the agent of brief 2-3 and its four amendments:
+  G8a, G8b, G8c PROVED; producer, runner `pidillcong`, the file of facts
+  and its script, the tactic `scong`. Built again by the operator: the
+  whole library and the binary (135 jobs), the axioms of the three
+  terms `[propext, Quot.sound]`, four screens of the operator's own run
+  through the decider, the runner's answers on the corpus equal to the
+  kept file.
+* **The executable** `pidillcong` (root `PiDILL.CongRun`) is entered in
+  `calculi/DILL/lakefile.toml`, now that its module exists and builds.
+* **Kept as a finding, not a defect**: the kernel checks an `SCc`
+  certificate more slowly than it runs the decider (method note 8). A
+  certificate of the matching alone, not of every step, is the obvious
+  next format; not built.
+* **Cost to reverse**: none.
+
 ## Stops
 
 | date | what was asked, and why only the reviewer can answer it | what went on meanwhile | the answer, in the reviewer's words |

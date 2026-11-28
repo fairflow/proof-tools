@@ -66,6 +66,17 @@ carries a certificate (`SCc`, `Cong.lean`), checked by a function proved
 sound and complete for `≡`. The tutorial page
 [`PiDILL/tutorial.md`](https://github.com/fairflow/proof-tools/blob/main/calculi/DILL/PiDILL/tutorial.md), every output pinned.
 
+**After the page, the same evening (G8, at the reviewer's word)**:
+structural congruence is decided and certified, in the shape of
+lean-certify. `scongDecider : SCongDecider`
+(`scongB P Q = true ↔ P ≡ₛ Q`, `CongDecide.lean`); a certifier for `≡`
+over `SCc` certificates and one against it, both PROVED with the
+measures of `statements.md`; an untrusted compiled producer and runner
+(`pidillcong`), whose 17 answers were then certified by the kernel from
+a generated file in chunks. One finding: for `≡ₛ`, checking a found
+certificate in the kernel was slower than running the proved decider
+there (method note 8).
+
 ## 2. What to read
 
 No tool checks that these say what the source means.

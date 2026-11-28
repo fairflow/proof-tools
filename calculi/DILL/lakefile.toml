@@ -19,3 +19,7 @@ root = "Main"
 [[lean_lib]]
 name = "PiDILL"
 globs = ["PiDILL.+"]
+
+[[lean_exe]]
+name = "pidillcong"
+root = "PiDILL.CongRun"
