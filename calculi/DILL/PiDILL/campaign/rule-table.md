@@ -86,8 +86,40 @@ The move column is filled at Adopt step 5 (not yet).
 
 ## The second transcription
 
-Not yet compared: a cold reader was started between 16:31 and 16:37 GMT (after the commit of stage 0, before the next reading of the clock) with the PDF's
-pages 3–15 alone.
+A cold reader (a fresh agent, given `cpt16.pdf` pp. 3–15 as page images
+and nothing else) returned its table by 16:38 GMT (the clock read just after); it is kept in this
+session's scratch folder, not in the repository.
+
+| # | rule | the second reading | agrees with `#rules`? | settled at | changed here |
+|---|---|---|---|---|---|
+| 1–17 | T1L … T⊕R2 | the 17 rules of Fig. 2, premises and conclusions as in the table above | yes, all 17, read through D1, D3 and the head-of-list convention | Fig. 2, p. 14 | nothing |
+| — | closure under `≡` | "part of the definition but not printed as a rule" (p. 6, p. 13) | yes: `equiv` | p. 6 | nothing |
+
+Its remarks, and what was done with each:
+
+* the misprints of §3 (W1–W3): found by both readers; it also found two
+  more, T1L of p. 8 printed `⇝ P : C` without its channel, and the proof
+  term of T!L on p. 12 without its binder (W6, W7). Neither touches
+  Fig. 2.
+* **binding by `!x(y).P`** is not stated on p. 4, which names
+  restriction and input only; it follows from (rep) of Fig. 1 and from
+  R!. This reading had said p. 4 states it: corrected in `skeleton.md`;
+  entered as U7.
+* **no invariant `fn(P) ⊆` the declared names is stated**, and T1L, T!R
+  rely on it (an unused `x:1` must not occur in `P`). Not a fault of the
+  family (distinctness of the conclusion's names keeps `x` out of the
+  premise's names), but the family is only right if the invariant holds
+  of it. Entered as a statement to prove first (`statements.md`, S0).
+* **the two-client `SharSys` of p. 13**: "by T!L and Tcut" does not type
+  `BClient ∣ QClient`, since no rule types `∣` by itself. It can be typed
+  by a cut on a fresh name `n:1` and then `≡` (`(νn)Q ≡ Q` where `n ∉
+  fn(Q)`, from S0, S∣C and Sν∣). Entered as W4; to be typed in the tests.
+* **the multi-session example of p. 9** is typable only at `A = 1`, and
+  then modulo `≡`; at another `A` the `0` must be an identity process.
+  Entered as W5.
+* the congruence closure of `≡` under every constructor, the anonymous
+  name `−`, lists for contexts: U5, U6, and the representation already
+  chosen (R in the notation table).
 
 ## Divergences
 
@@ -107,6 +139,13 @@ representation where the source is clear.
 | U2 | U | p. 4 | capture-avoiding substitution | renaming with the substituted name not bound | `plan.md`, Q1 | 2026-11-28 |
 | U3 | U | p. 4 | `≡α` named, not defined | renaming by swapping (`Alpha`) | `plan.md`, Q1 | 2026-11-28 |
 | U4 | U | Def. 2.3, R! | `Q ∣ P{y/z} ∣ !x(z).P`, unbracketed | `Q ∣ (P{y/z} ∣ !x(z).P)` | equal up to S∣A | 2026-11-28 |
+| W4 | W | §3.5.1, p. 13 | `·; · ⊢ SharSys :: −:1` "by T!L, and Tcut" | to be typed through a cut on a fresh `n:1` and `≡` | no rule types `P ∣ Q` alone (the second transcription) | 2026-11-28 |
+| W5 | W | §3.3.1, p. 9 | `x:A⊸1, y:A⊗1 ⊢ y(w).(νk)x⟨k⟩.0 :: −:1` | typable at `A = 1`, modulo `≡` | at other `A` the sent `k` needs `id_A(w, k)` | 2026-11-28 |
+| W6 | W | p. 8, T1L | `⇝ P : C` | `P :: T`, as Fig. 2 | a misprint | 2026-11-28 |
+| W7 | W | p. 12, T!L | proof term `!L x E` | `!L x (u. E)`, as Fig. 3 | a misprint | 2026-11-28 |
+| U5 | U | Def. 2.2 | "the least congruence", the constructors not named | closed under every constructor | the usual reading | 2026-11-28 |
+| U6 | U | p. 9 | `−` "an anonymous variable" | a name that occurs nowhere else in the judgment | | 2026-11-28 |
+| U7 | U | p. 4 | binding named for `(νy)P` and `x(y).P` | `!x(y).P` binds `y` too | Fig. 1 (rep), Def. 2.3 (R!) | 2026-11-28 |
 
 ## Errors of transcription
 

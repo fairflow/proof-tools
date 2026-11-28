@@ -6,7 +6,7 @@ same item.
 
 | item | page | what it says | CP10 |
 |---|---|---|---|
-| Def. 2.1 | 3 | processes: `0`, `P∣Q`, `(νy)P`, `x⟨y⟩.P`, `x(y).P`, `!x(y).P`, `x.inl;P`, `x.inr;P`, `x.case(P,Q)`; `y` binds in `(νy)P`, `x(y).P` (and `!x(y).P`, p. 4: "restriction and input") | Def. 2.1 |
+| Def. 2.1 | 3 | processes: `0`, `P∣Q`, `(νy)P`, `x⟨y⟩.P`, `x(y).P`, `!x(y).P`, `x.inl;P`, `x.inr;P`, `x.case(P,Q)`; `y` binds in `(νy)P` and `x(y).P` (p. 4: "In restriction (νy)P and input x(y).P"); that it binds in `!x(y).P` is not stated (U7 of `rule-table.md`) | Def. 2.1 |
 | Def. 2.2 | 4 | structural congruence: S0, S∣C, S∣A, Sν0, Sν∣, Sνν, Sα | Def. 2.2 |
 | Def. 2.3 | 4 | reduction: RC, R!, RL, RR, R∣, Rν, R≡ | Def. 2.3 |
 | Fig. 1, Def. 2.4 | 4–5 | the labelled transition system (early), with side conditions | Def. 2.4 |
