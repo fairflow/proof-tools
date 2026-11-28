@@ -170,3 +170,29 @@ hypothesis is OPEN with G3.
 `ReductsComplete`. **REFUTED**: `not_reducts_complete`, at
 `(νa)x⟨a⟩.0 ∣ x(z).a⟨a⟩.0`, whose restriction must be renamed before it
 can move over a receiver in which `a` is free.
+
+## The explorer (`PiDILL/Move.lean`, `PiDILL/Cong.lean`)
+
+### S1. The soundness of the moves
+
+    S.SoundT Typ
+
+`step_sound`: each move that applies is a rule of `Typ` applied to the
+typings of its premises. **PROVED** (a definition into `Type`). Tested:
+the seven typings of `Source.lean` built with the tactic `pimove` map out
+to the terms of `Source.lean`, by `rfl` (`PiDILL/MoveTest.lean`).
+
+### S2. `step` refuses no instance of a rule
+
+    ∀ j : PJ, Typ j → Nonempty (Der S j)
+
+`famToDer`. **PROVED**, for every permutation of the linear zone; its
+T!L case needs `rename_cancel` and S0.
+
+### The certificates of `≡ₛ`
+
+    SCc.check c = some (P, Q) → P ≡ₛ Q        P ≡ₛ Q → ∃ c, SCc.check c = some (P, Q)
+
+`SCc.check_sound`, `SCc.complete`. **PROVED**. All within
+`[propext, Quot.sound]` (`#axioms_within_file`; built again by the
+operator, 19:25 GMT on 2026-11-28).

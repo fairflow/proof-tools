@@ -46,3 +46,13 @@ decides.
    places to look every time, read as source (never built: it needs
    Mathlib), with a table of what each has, and a decision on importing
    weighed against the axiom policy and the toolchain.
+
+## 6. A notation that is already Lean's (2026-11-28, from the explorer's agent)
+
+`Proc.lean` declares `∣` (U+2223) for parallel composition; it is also
+core Lean's "divides". `P ∣ Q ∣ R` then fails to elaborate: Lean looks
+for a `Dvd` instance on `Proc`. Written `.par` in the tests; the
+exercises file warns of it. **For the skill**: before declaring a
+calculus's notation, check that the symbol is not already a notation of
+core Lean (`#check (· ∣ ·)`); prefer one that is not, or scope it under
+a namespace that is opened only where it is meant.

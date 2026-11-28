@@ -45,7 +45,24 @@ The side condition "names distinct" is `(conclusion).names.Nodup` (D1);
 | 17 | T⊕R2 | `Γ; Δ ⊢ P :: x:B` / `Γ; Δ ⊢ x.inr; P :: x:A⊕B` | `plusR₂` | yes, with D1 |
 | — | (prose, p. 6) | "Typing is defined modulo structural congruence" | `equiv` | yes: from `Q ≡ P` and a typing of `Q`, a typing of `P` (D4) |
 
-The move column is filled at Adopt step 5 (not yet).
+**The moves** (`PiDILL/Move.lean`, Adopt step 5, by the agent of
+brief 1-5): one for each constructor, carrying what the judgment cannot
+give; the names bound by the process are read off it.
+
+| rule | move | what the move carries |
+|---|---|---|
+| T1L, T1R | `oneL x`, `oneR` | the name of the hypothesis `x:1` |
+| T⊗L, T⊗R | `tensorL x A B`, `tensorR A B Δ` | the hypothesis; the zone of the first premise |
+| T⊸L, T⊸R | `lolliL x A B Δ`, `lolliR A B` | as for ⊗ |
+| Tcut, Tcut! | `cut A Δ`, `cutU A` | the cut type (the process does not carry it); the zone of the first premise |
+| Tcopy | `copy A` | the type of the unrestricted name |
+| T!L, T!R | `bangL x u A`, `bangR A` | `x:!A` and the unrestricted name `u`; the premise's process is computed as `P{u/x}`, checked to rename back to the conclusion's |
+| T⊕L, T⊕R1, T⊕R2 | `plusL x A B`, `plusR₁ A B`, `plusR₂ A B` | |
+| T&L1, T&L2, T&R | `withL₁ x A B`, `withL₂ x A B`, `withR A B` | |
+| `equiv` | `equiv Q c` | the premise's process `Q` and a certificate `c : SCc` of `Q ≡ P`, checked by `SCc.check` (`PiDILL/Cong.lean`) |
+
+S1, `step_sound : S.SoundT Typ`, and S2, `famToDer`, are PROVED
+(`statements.md`).
 
 ## In the Lean and not in the figure
 
