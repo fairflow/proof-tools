@@ -309,7 +309,9 @@ binders and threads by an exhaustive search. Every screen of brief 2-3
 answers as expected (`CongDecideTest.lean`, by `decide +kernel`), and
 four more run by the operator. There is a `Decidable (P ≡ₛ Q)` instance.
 
-**The two times, measured** (17 pairs: the brief's screens and the
+**The two times, measured** (by the agent of brief 2-3; not taken
+again by the operator, who checked only that the runner's answers on
+the corpus equal the kept file) (17 pairs: the brief's screens and the
 congruences written by hand in `Source.lean` and `SRExamples.lean`;
 `SCFound.tsv`, `SCFacts.lean`). Every pair has reached both times:
 found by the compiled runner `pidillcong`, then checked by the kernel
