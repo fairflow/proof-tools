@@ -25,6 +25,7 @@ Zero imports beyond `Lean`: this must be usable from any module of any
 project without dragging Mathlib in.
 -/
 import Lean
+import LeanCertify.Axioms
 
 open Lean Elab Command
 
@@ -36,10 +37,11 @@ def declDeps (env : Environment) (n : Name) : Array Name :=
   | none => #[]
   | some ci => ci.getUsedConstantsAsSet.toArray
 
-/-- Does `n` depend on the axiom `ax`?  Uses `collectAxioms`, which is
-the same oracle `#print axioms` uses — the only sound one. -/
+/-- Does `n` depend on the axiom `ax`?  Uses `Certify.axiomsOf`
+(`LeanCertify/Axioms.lean`), not core's `collectAxioms`: that one, which
+`#print axioms` uses, under-reports from Lean v4.30.0 (lean4 issue 15226). -/
 def dependsOn (ax : Name) (n : Name) : CommandElabM Bool := do
-  let axs ← collectAxioms n
+  let axs ← Certify.axiomsOf n
   return axs.contains ax
 
 /-- Breadth-first search for the shortest chain from `start` to `ax`,
@@ -153,7 +155,7 @@ syntax (name := axiomPinCmd) "#axiom_pin " ident : command
 @[command_elab axiomPinCmd] def elabAxiomPin : CommandElab
   | `(#axiom_pin $id) => do
       let n ← resolve id
-      let axs ← collectAxioms n
+      let axs ← Certify.axiomsOf n
       let body :=
         if axs.isEmpty then
           s!"'{n}' does not depend on any axioms"
@@ -204,7 +206,7 @@ syntax (name := axiomsWithinCmd) "#axioms_within " ident "[" ident,* "]" : comma
   | `(#axioms_within $id [$axs,*]) => do
       let n ← resolve id
       let allowed ← axs.getElems.mapM resolve
-      let actual ← collectAxioms n
+      let actual ← Certify.axiomsOf n
       let extra := actual.filter (fun a => !allowed.contains a)
       unless extra.isEmpty do
         let names := (extra.qsort Name.lt).toList.map toString
@@ -222,7 +224,7 @@ syntax (name := axiomsWithinPinCmd) "#axioms_within_pin " ident : command
 @[command_elab axiomsWithinPinCmd] def elabAxiomsWithinPin : CommandElab
   | `(#axioms_within_pin $id) => do
       let n ← resolve id
-      let axs ← collectAxioms n
+      let axs ← Certify.axiomsOf n
       let names := (axs.qsort Name.lt).toList.map toString
       logInfo m!"#axioms_within {n} [{String.intercalate ", " names}]"
   | _ => throwUnsupportedSyntax

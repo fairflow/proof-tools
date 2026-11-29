@@ -67,6 +67,7 @@ reports any constant on a rule's list, with the chain that reaches it.
 -/
 import LeanCertify.Certifier
 import LeanCertify.Config
+import LeanCertify.Axioms
 
 open Lean Elab Command Meta
 
@@ -166,9 +167,11 @@ def bundleCertifiers : List (Name × List Name) :=
 /-- R4's two axiom sets for `n`: those the pin covers, and all of them. For a
 bundle with a producer (`bundleCertifiers`) the pin covers its type and its
 certifiers, not `produce` (Matthew, 2026-10-21: only certified results need a
-pin). For anything else both are `collectAxioms n`. -/
+pin). For anything else both are `Certify.axiomsOf n`, the library's own walk
+(`LeanCertify/Axioms.lean`), not core's `collectAxioms`, which under-reports
+(lean4 issue 15226). -/
 def pinnedAxioms (n : Name) : MetaM (Array Name × Array Name) := do
-  let all ← collectAxioms n
+  let all ← Certify.axiomsOf n
   let ci ← getConstInfo n
   let parts? ← forallTelescopeReducing ci.type fun xs ty => do
     let ty ← whnf ty
@@ -182,7 +185,7 @@ def pinnedAxioms (n : Name) : MetaM (Array Name × Array Name) := do
   let some cs := parts? | return (all, all)
   let mut pinned : Array Name := #[]
   for c in cs do
-    for a in ← collectAxioms c do
+    for a in ← Certify.axiomsOf c do
       unless pinned.contains a do pinned := pinned.push a
   return (pinned, all)
 

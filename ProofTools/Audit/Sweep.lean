@@ -23,13 +23,17 @@ because a library lists it, and the sweep is told which libraries it is
 auditing.
 
 The sweep reads `env.header.moduleData`, so it visits only the modules
-named; it does not scan the whole environment.  `collectAxioms` is the
-oracle throughout, the same one `#print axioms` uses.
+named; it does not scan the whole environment.  `Certify.axiomsOf`
+(`LeanCertify/Axioms.lean`) is the oracle throughout: the library's own
+walk of the kernel's environment, not core's `collectAxioms`, which
+`#print axioms` uses and which under-reports from Lean v4.30.0 (lean4
+issue 15226).
 
 What the sweep does NOT check: that a statement says anything.  A vacuous
 theorem passes every axiom test there is.
 -/
 import Lean
+import LeanCertify.Axioms
 
 open Lean Elab Command
 
@@ -101,7 +105,7 @@ def resolveIdent (id : Syntax) : CommandElabM Name := do
 ({excluded.size} modules: {String.intercalate ", " (excluded.toList.map toString)})"
       let mut bad : Array (Name × Name × List String) := #[]
       for (n, m) in targets do
-        let actual ← collectAxioms n
+        let actual ← Certify.axiomsOf n
         let extra := actual.filter (fun a => !allowed.contains a)
         unless extra.isEmpty do
           bad := bad.push (n, m, (extra.qsort Name.lt).toList.map toString)

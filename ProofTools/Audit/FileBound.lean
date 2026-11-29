@@ -77,7 +77,7 @@ of this file's bound."
       let mut bad : Array (Name × List String) := #[]
       for n in all do
         unless held.contains n do
-          let actual ← collectAxioms n
+          let actual ← Certify.axiomsOf n
           let extra := actual.filter (fun a => !allowed.contains a)
           unless extra.isEmpty do
             bad := bad.push (n, (extra.qsort Name.lt).toList.map toString)

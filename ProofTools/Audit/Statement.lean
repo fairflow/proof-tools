@@ -19,8 +19,8 @@ its own say-so.  These commands print both from the environment.
   definition is printed after `where`: without it the signature says
   nothing.  Set `pp.funBinderTypes` to see the type in a subtype
   `{ d' : T // p }`.  The status is OPEN when `sorryAx` is among the axioms `f` depends on,
-  and PROVED otherwise; the axioms are those `#print axioms` reports
-  (`collectAxioms`), sorted.  For a `def`, PROVED means only that it is
+  and PROVED otherwise; the axioms are those of `Certify.axiomsOf`
+  (the library's own walk; core's `collectAxioms` under-reports), sorted.  For a `def`, PROVED means only that it is
   built without `sorry`: pin a definition when the page treats it as a
   result (a construction such as a search that returns a derivation or a
   refutation), and not when it is a plain definition.  Wrapped in
@@ -41,6 +41,7 @@ Core Lean only.  Written 2026-11-26 for the pinned tutorial format
 (`scripts/tutorial_pins.py`).  Tests: `ProofToolsTest/Statement.lean`.
 -/
 import Lean
+import LeanCertify.Axioms
 
 open Lean Elab Command
 
@@ -71,7 +72,7 @@ elab "#statement " id:ident : command => do
   let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
   let some ci := (← getEnv).find? n | throwError "unknown constant {n}"
   let sig ← liftTermElabM <| PrettyPrinter.ppSignature n
-  let axs ← collectAxioms n
+  let axs ← Certify.axiomsOf n
   -- A statement made by name (`theorem completeness : Completeness`):
   -- show what the name says, or the signature says nothing.
   let unfolded ← match ci.type.getAppFn with
@@ -87,7 +88,7 @@ elab "#statement " id:ident : command => do
 /-- `#statement_status f`: the status line of `#statement f` alone. -/
 elab "#statement_status " id:ident : command => do
   let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
-  let axs ← collectAxioms n
+  let axs ← Certify.axiomsOf n
   logInfo m!"{statusWord axs} · axioms: {axiomList axs}"
 
 /-- `#statement_location f`: the declaring module of `f` and the first and
