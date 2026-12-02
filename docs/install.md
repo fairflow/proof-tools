@@ -51,8 +51,11 @@ cd proof-tools/calculi/GLS && lake build
 ```
 
 The first build downloads Lean v4.31.0 and then compiles the
-proof-tools library and the GLS development; later builds only
-recompile what changed.
+proof-tools library and the GLS development: on an Apple-silicon Mac,
+from a fresh clone, the compiling took about three minutes (the
+toolchain download comes on top). Later builds only recompile what
+changed. The build prints a few warnings; they are expected, and the
+last line should read `Build completed successfully`.
 
 ## 3. Open the tutorial
 
